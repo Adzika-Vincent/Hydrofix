@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0c50"/>
+      <stop offset="55%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e60"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Wide range of service icons / disciplines -->
+  <g stroke="rgba(255,255,255,0.05)" stroke-width="1.2" fill="none">
+    <!-- borehole column -->
+    <line x1="240" y1="360" x2="240" y2="640"/>
+    <circle cx="240" cy="360" r="10"/>
+    <!-- survey wave -->
+    <path d="M420 500 C 480 470, 540 530, 600 500 S 720 470, 780 500"/>
+    <!-- pump droplet -->
+    <path d="M960 430 c 40 55 40 90 0 90 s -40 -35 0 -90 Z"/>
+    <!-- gear (repair) -->
+    <circle cx="1200" cy="500" r="34"/>
+    <circle cx="1200" cy="500" r="12"/>
+    <!-- fracture lines -->
+    <path d="M1400 420 L1470 470 L1440 520 L1510 560"/>
+    <!-- treatment droplet -->
+    <path d="M1640 440 c 30 42 30 68 0 68 s -30 -26 0 -68 Z"/>
+  </g>
+  <!-- strata bands across the bottom -->
+  <g>
+    <rect x="0" y="780" width="1920" height="300" fill="rgba(106,116,122,0.10)"/>
+    <rect x="0" y="880" width="1920" height="200" fill="rgba(166,163,154,0.08)"/>
+  </g>
+  <g stroke="rgba(208,197,173,0.10)" stroke-width="1.5" fill="none">
+    <line x1="0" y1="780" x2="1920" y2="780"/>
+    <line x1="0" y1="880" x2="1920" y2="880"/>
+  </g>
+</svg>

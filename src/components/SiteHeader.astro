@@ -1,0 +1,422 @@
+---
+/**
+ * Site header with responsive navigation and Services dropdown.
+ * Uses the official Hydrofix logo from public/Hydrofix-logo.png.
+ */
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  {
+    label: 'Services',
+    href: '/services/',
+    children: [
+      { label: 'All Services', href: '/services/' },
+      { label: 'Geophysical Survey', href: '/services/geophysical-survey/' },
+      { label: 'Water Borehole Drilling', href: '/services/borehole-drilling/' },
+      { label: 'Water Pump Installation', href: '/services/pump-installation/' },
+      { label: 'Borehole Repair & Maintenance', href: '/services/borehole-repair/' },
+      { label: 'Hydrofracture Services', href: '/services/hydrofracture/' },
+      { label: 'Water Treatment Services', href: '/services/water-treatment/' },
+    ],
+  },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+
+// Determine if "Services" is active on any of its sub-pages.
+const isServicesActive = isActive('/services/');
+---
+
+<header class="fixed inset-x-0 top-1 z-50">
+  <!-- Liquid Glass Morph Navigation -->
+  <div class="mx-auto w-[calc(100%-1rem)] max-w-6xl rounded-full bg-white/90 shadow-[0_12px_48px_rgba(10,46,82,0.25)]/30 backdrop-blur-md transition-all duration-300 ease-out hover:bg-white/95 hover:shadow-[0_20px_64px_rgba(10,46,82,0.40)] before:content-[''] before:absolute before:inset-0 before:rounded-full before:bg-gradient-to-r before:from-white/30 before:via-white/20 before:to-white/30 before:backdrop-blur before:blur-xl before:-z-10">
+    <div class="flex items-center justify-between gap-3 px-4 py-1 md:px-5 md:py-0.5">
+      <!-- Official Hydrofix logo -->
+      <a href="/" class="shrink-0" aria-label="Hydrofix Company Limited — home">
+        <img
+          src="/Hydrofix-logo.png"
+          alt=""
+          width="300"
+          height="137"
+          class="h-11 w-auto sm:h-14"
+          aria-hidden="true"
+        />
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
+        {navLinks.map((link) => {
+          if (link.children) {
+            return (
+              <div class="relative services-dropdown">
+                <button
+                  id="services-link"
+                  type="button"
+                  class:list={[
+                    'flex items-center gap-0.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hydrofix-royal-blue)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent rounded-lg px-1 py-1 -ml-1',
+                    isServicesActive
+                      ? 'text-[var(--hydrofix-royal-blue)] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--hydrofix-royal-blue)]'
+                      : 'text-[var(--apple-ink)] hover:text-[var(--hydrofix-royal-blue)]',
+                  ]}
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  aria-controls={`services-menu-${link.href}`}
+                >
+                  {link.label}
+                  <svg
+                    class="h-3.5 w-3.5 transition-transform duration-200"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+                <!-- Dropdown menu -->
+                <ul
+                  id={`services-menu-${link.href}`}
+                  class="services-dropdown__menu"
+                  role="menu"
+                  aria-labelledby="services-link"
+                >
+                  {link.children.map((child) => (
+                    <li role="none">
+                      <a
+                        href={child.href}
+                        role="menuitem"
+                        class:list={[
+                          'block whitespace-nowrap px-4 py-2.5 text-[14px] font-medium transition-colors duration-150',
+                          isActive(child.href)
+                            ? 'bg-[var(--hydrofix-royal-blue)]/10 text-[var(--hydrofix-royal-blue)]'
+                            : 'text-[var(--apple-ink)] hover:bg-[var(--hydrofix-soft)] hover:text-[var(--hydrofix-royal-blue)]',
+                        ]}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          }
+          return (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'relative text-sm font-medium transition-colors',
+                isActive(link.href)
+                  ? 'text-[var(--hydrofix-royal-blue)] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[var(--hydrofix-royal-blue)]'
+                  : 'text-[var(--apple-ink)] hover:text-[var(--hydrofix-royal-blue)]',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+        <a
+          href="/quotation/"
+          class="inline-flex items-center gap-2 rounded-full bg-[var(--hydrofix-royal-blue)] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--hydrofix-deep-blue)]"
+        >
+          Request a Quotation
+        </a>
+      </nav>
+
+      <!-- Mobile menu toggle -->
+      <button
+        id="menu-toggle"
+        type="button"
+        class="mobile-menu-btn rounded-full p-2 text-[var(--hydrofix-deep-blue)] transition-colors hover:bg-[var(--hydrofix-stone-grey)]/30 lg:hidden"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Open main menu"
+      >
+        <svg id="hamburger-svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line class="hamb-top" x1="3" y1="6" x2="21" y2="6" />
+          <line class="hamb-mid" x1="3" y1="12" x2="21" y2="12" />
+          <line class="hamb-bot" x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation panel — sibling to pill, independent backdrop-blur, origin-top-right -->
+  <div
+    id="mobile-menu"
+    class="mobile-dropdown mx-auto mt-2 max-h-[calc(100dvh-5rem)] w-[calc(100%-1rem)] max-w-[400px] overflow-y-auto rounded-2xl border border-white/50 bg-white/90 shadow-[0_20px_40px_-15px_rgba(16,38,62,0.25)] backdrop-blur-xl lg:hidden origin-top-right opacity-0 scale-90 -translate-y-3 pointer-events-none invisible transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
+  >
+    <nav class="space-y-1 px-5 py-3" aria-label="Mobile">
+      {navLinks.map((link) =>
+        link.children ? (
+          <div class="mobile-services">
+            <div class="flex items-center gap-1">
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'block flex-1 rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors',
+                  isServicesActive
+                    ? 'bg-[#131B8A] font-semibold text-white shadow-sm'
+                    : 'text-[#10263E] hover:bg-[#10263E]/10',
+                ]}
+              >
+                {link.label}
+              </a>
+              <button
+                id="mobile-services-toggle"
+                type="button"
+                class="rounded-xl p-3 text-[#10263E] transition-colors hover:bg-[#10263E]/10"
+                aria-label="Show service links"
+                aria-expanded="false"
+                aria-controls="mobile-services-menu"
+              >
+                <svg class="h-4 w-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+            <ul id="mobile-services-menu" class="hidden space-y-1 pl-4">
+              {link.children.map((child) => (
+                <li>
+                  <a
+                    href={child.href}
+                    class="block rounded-lg px-3 py-2 text-sm text-[#10263E] transition-colors hover:bg-[#10263E]/10"
+                  >
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-xl px-3 py-2.5 text-[15px] font-medium transition-colors',
+              isActive(link.href)
+                ? 'bg-[#131B8A] font-semibold text-white shadow-sm'
+                : 'text-[#10263E] hover:bg-[#10263E]/10',
+            ]}
+          >
+            {link.label}
+          </a>
+        )
+      )}
+      <a
+        href="/quotation/"
+        class="mt-4 block rounded-full bg-[#131B8A] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1924B3] hover:shadow-md"
+      >
+        Request a Quotation
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style is:global>
+  /* ─── Desktop Services Dropdown ─────────────────────────────── */
+  .services-dropdown { position: relative; }
+
+  .services-dropdown__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    min-width: 240px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 1rem;
+    box-shadow: 0 16px 48px rgba(10, 46, 82, 0.16), 0 4px 12px rgba(10, 46, 82, 0.08);
+    padding: 0.375rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    pointer-events: none;
+    backdrop-blur: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 100;
+  }
+
+  .services-dropdown:hover .services-dropdown__menu,
+  .services-dropdown.dropdown-open .services-dropdown__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+
+  .services-dropdown:hover button svg[class*="transition-transform"],
+  .services-dropdown.dropdown-open button svg[class*="transition-transform"] {
+    transform: rotate(180deg);
+  }
+
+  /* Hide arrow icon on non-button links — scope precisely */
+  .services-dropdown > a svg,
+  .services-dropdown:not(:has(button)) svg {
+    display: none;
+  }
+
+  /* ─── Mobile Menu Dropdown ────────────────────────────────────── */
+  .mobile-dropdown {
+    transform-origin: calc(100% - 1.5rem) top;
+  }
+
+  /* Hamburger → X morph */
+  #hamburger-svg line {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    transform-origin: center;
+  }
+
+  /* These transforms are applied via JS directly on the lines for reliability */
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .services-dropdown__menu,
+    .mobile-dropdown,
+    .hamburger-icon line {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // ── Desktop dropdown: open on hover AND click ────────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const dropdowns = document.querySelectorAll('.services-dropdown');
+
+    dropdowns.forEach((dropdown) => {
+      const btn = dropdown.querySelector('button');
+      let closeTimer: ReturnType<typeof setTimeout> | null = null;
+
+      const open = () => {
+        if (closeTimer) clearTimeout(closeTimer);
+        dropdown.classList.add('dropdown-open');
+        btn?.setAttribute('aria-expanded', 'true');
+      };
+
+      const scheduleClose = () => {
+        closeTimer = setTimeout(() => {
+          dropdown.classList.remove('dropdown-open');
+          btn?.setAttribute('aria-expanded', 'false');
+        }, 150); // small delay lets pointer cross the gap
+      };
+
+      dropdown.addEventListener('mouseenter', open);
+      dropdown.addEventListener('mouseleave', scheduleClose);
+
+      // Click toggle
+      btn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = dropdown.classList.contains('dropdown-open');
+        if (isOpen) {
+          dropdown.classList.remove('dropdown-open');
+          btn.setAttribute('aria-expanded', 'false');
+        } else {
+          open();
+        }
+      });
+
+      // Keyboard: Enter/Space opens when focused
+      btn?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+        if (e.key === 'Escape') {
+          dropdown.classList.remove('dropdown-open');
+          btn?.setAttribute('aria-expanded', 'false');
+          btn?.focus();
+        }
+      });
+    });
+
+    // Close desktop dropdown when focus leaves it entirely
+    document.addEventListener('focusin', (e) => {
+      const target = e.target as HTMLElement;
+      dropdowns.forEach((dropdown) => {
+        if (!dropdown.contains(target)) {
+          dropdown.classList.remove('dropdown-open');
+          dropdown.querySelector('button')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Close on Escape anywhere
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        dropdowns.forEach((dropdown) => {
+          dropdown.classList.remove('dropdown-open');
+          dropdown.querySelector('button')?.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+  });
+
+  // ── Mobile menu toggle (unchanged logic) ──────────────────────
+  const toggleButton = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!toggleButton || !mobileMenu) return;
+    mobileMenu.classList.toggle('opacity-0', !open);
+    mobileMenu.classList.toggle('scale-90', !open);
+    mobileMenu.classList.toggle('-translate-y-3', !open);
+    mobileMenu.classList.toggle('pointer-events-none', !open);
+    mobileMenu.classList.toggle('invisible', !open);
+    mobileMenu.classList.toggle('opacity-100', open);
+    mobileMenu.classList.toggle('scale-100', open);
+    mobileMenu.classList.toggle('translate-y-0', open);
+    mobileMenu.classList.toggle('pointer-events-auto', open);
+    mobileMenu.classList.toggle('visible', open);
+    // Hamburger → X morph
+    const lines = ['hamb-top', 'hamb-mid', 'hamb-bot'].map(c => document.querySelector(`.${c}`) as SVGLineElement | null);
+    if (open) {
+      if (lines[0]) { lines[0].style.transform = 'translateY(6px) rotate(45deg)'; }
+      if (lines[1]) { lines[1].style.opacity = '0'; lines[1].style.transform = 'scaleX(0)'; }
+      if (lines[2]) { lines[2].style.transform = 'translateY(-6px) rotate(-45deg)'; }
+    } else {
+      lines.forEach(l => { if (l) { l.style.transform = ''; l.style.opacity = ''; } });
+    }
+    toggleButton.setAttribute('aria-expanded', String(open));
+    toggleButton.setAttribute('aria-label', open ? 'Close main menu' : 'Open main menu');
+  };
+
+  toggleButton?.addEventListener('click', () => {
+    const isOpen = toggleButton.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  // Close mobile navigation after selecting a route.
+  mobileMenu?.querySelectorAll('nav a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  const mobileServicesToggle = document.getElementById('mobile-services-toggle');
+  const mobileServicesMenu = document.getElementById('mobile-services-menu');
+  mobileServicesToggle?.addEventListener('click', () => {
+    if (!mobileServicesMenu) return;
+    const expanded = mobileServicesToggle.getAttribute('aria-expanded') === 'true';
+    mobileServicesToggle.setAttribute('aria-expanded', String(!expanded));
+    mobileServicesToggle.setAttribute('aria-label', expanded ? 'Show service links' : 'Hide service links');
+    mobileServicesMenu.classList.toggle('hidden', expanded);
+    mobileServicesToggle.querySelector('svg')?.classList.toggle('rotate-180', !expanded);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const handleReducedMotionChange = () => {
+    if (prefersReduced.matches && mobileMenu) {
+      mobileMenu.style.transitionDuration = '0.01ms';
+    }
+  };
+  prefersReduced.addEventListener?.('change', handleReducedMotionChange);
+</script>

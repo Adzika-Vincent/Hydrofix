@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0e5a"/>
+      <stop offset="50%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0c55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Infrastructure: water supply network -->
+  <g stroke="rgba(208,197,173,0.08)" stroke-width="1.5" fill="none">
+    <!-- Pipes network -->
+    <line x1="200" y1="400" x2="600" y2="400"/>
+    <line x1="600" y1="400" x2="600" y2="600"/>
+    <line x1="600" y1="600" x2="1000" y2="600"/>
+    <line x1="1000" y1="600" x2="1000" y2="400"/>
+    <line x1="1000" y1="400" x2="1400" y2="400"/>
+    <!-- Valves -->
+    <circle cx="600" cy="400" r="8" fill="rgba(208,197,173,0.12)" stroke="none"/>
+    <circle cx="1000" cy="600" r="8" fill="rgba(208,197,173,0.12)" stroke="none"/>
+    <!-- Reservoir -->
+    <rect x="1400" y="350" width="200" height="100" rx="5"/>
+  </g>
+  <!-- Building outlines (water infrastructure) -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none">
+    <rect x="1420" y="360" width="80" height="80" rx="2"/>
+    <line x1="1460" y1="360" x2="1460" y2="440"/>
+    <line x1="1420" y1="400" x2="1500" y2="400"/>
+    <!-- Pump station -->
+    <rect x="1550" y="380" width="60" height="60" rx="3"/>
+    <circle cx="1580" cy="410" r="15" stroke-width="1.5"/>
+  </g>
+  <!-- Water drops in pipes -->
+  <g fill="rgba(255,255,255,0.05)">
+    <circle cx="350" cy="397" r="4"/>
+    <circle cx="500" cy="397" r="3"/>
+    <circle cx="700" cy="597" r="4"/>
+    <circle cx="850" cy="597" r="3"/>
+    <circle cx="1150" cy="397" r="4"/>
+  </g>
+  <!-- Subtle topography lines -->
+  <g stroke="rgba(208,197,173,0.04)" stroke-width="1" fill="none">
+    <path d="M0 750 C 400 700, 800 800, 1200 750 S 1700 700, 1920 750"/>
+    <path d="M0 830 C 400 780, 800 880, 1200 830 S 1700 780, 1920 830"/>
+    <path d="M0 910 C 400 870, 800 960, 1200 910 S 1700 870, 1920 910"/>
+  </g>
+</svg>

@@ -1,0 +1,282 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ActionLinks from './ActionLinks.astro';
+import SectionHeading from './SectionHeading.astro';
+import ImmersiveHero from './ImmersiveHero.astro';
+import ScrollReveal from './ScrollReveal.astro';
+import ServiceCard from './ServiceCard.astro';
+import { getServiceDetail } from '../data/services';
+
+interface ServiceDetail {
+  slug: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  purpose: string[];
+  benefits: string[];
+  process: string[];
+  relatedServices: string[];
+}
+
+const service = Astro.props.service as ServiceDetail;
+
+// Map service slug to hero background and card image - using client-supplied images
+const slug = service?.slug ?? 'geophysical-survey';
+
+// Hero titles for each service page (SEO-optimized H1)
+const serviceHeroTitles: Record<string, string> = {
+  'geophysical-survey': 'Geophysical Survey Services',
+  'borehole-drilling': 'Professional Borehole Drilling Services',
+  'pump-installation': 'Water Pump Installation Services',
+  'borehole-repair': 'Borehole Repair and Maintenance',
+  'hydrofracture': 'Hydrofracture Services',
+  'water-treatment': 'Water Treatment Services',
+};
+
+// Hero descriptions for each service page
+const serviceHeroDescriptions: Record<string, string> = {
+  'geophysical-survey': 'Ground assessment and subsurface investigation to identify optimal borehole locations using resistivity and electromagnetic methods.',
+  'borehole-drilling': 'Professional borehole drilling using maintained rigs suited to local geology, with casing, screen installation and development for sustainable water supply.',
+  'pump-installation': 'Pump selection, installation, testing and commissioning for new and existing borehole systems: submersible and surface pumps.',
+  'borehole-repair': 'Repair and rehabilitation of old boreholes and water pumps: casing repair, screen cleaning, pump replacement, and system diagnostics.',
+  'hydrofracture': 'Hydrofracturing to improve yield in low-producing boreholes by opening and extending fractures in the aquifer formation.',
+  'water-treatment': 'Treatment for hard water, iron, fluoride, and other quality concerns: filtration, softening, disinfection, and reverse osmosis systems.',
+};
+
+function getServiceHeroTitle(serviceSlug: string): string {
+  return serviceHeroTitles[serviceSlug] ?? service.title;
+}
+
+function getServiceHeroDescription(serviceSlug: string): string {
+  return serviceHeroDescriptions[serviceSlug] ?? service.shortDescription;
+}
+
+// SEO metadata for each service page
+const serviceSeoTitles: Record<string, string> = {
+  'geophysical-survey': 'Geophysical Survey Services | Hydrofix Company Limited',
+  'borehole-drilling': 'Borehole Drilling Services in Ghana | Hydrofix Company Limited',
+  'pump-installation': 'Water Pump Installation Services | Hydrofix Company Limited',
+  'borehole-repair': 'Borehole Repair & Maintenance Services | Hydrofix Company Limited',
+  'hydrofracture': 'Hydrofracture Services for Low-Yield Boreholes | Hydrofix Company Limited',
+  'water-treatment': 'Water Treatment Services in Ghana | Hydrofix Company Limited',
+};
+
+const serviceSeoDescriptions: Record<string, string> = {
+  'geophysical-survey': 'Hydrofix provides professional geophysical survey services using resistivity and electromagnetic methods to identify optimal borehole locations and reduce drilling risk in Ghana.',
+  'borehole-drilling': 'Professional borehole drilling services in Ghana using maintained rigs matched to local geology. Casing, screen installation, development and test pumping included.',
+  'pump-installation': 'Water pump installation services for new and existing boreholes in Ghana. Submersible and surface pump selection, installation, testing and commissioning.',
+  'borehole-repair': 'Borehole repair and maintenance services in Ghana: casing repair, screen cleaning, pump replacement, system diagnostics, and preventive maintenance.',
+  'hydrofracture': 'Hydrofracture services to improve yield in low-producing boreholes in Ghana. High-pressure injection opens fractures in aquifer formations to enhance water flow.',
+  'water-treatment': 'Water treatment services in Ghana for hard water, iron, fluoride and quality concerns. Filtration, softening, disinfection and reverse osmosis systems.',
+};
+
+const serviceOgTitles: Record<string, string> = {
+  'geophysical-survey': 'Geophysical Survey Services: Hydrofix Company Limited',
+  'borehole-drilling': 'Professional Borehole Drilling Services: Hydrofix Company Limited',
+  'pump-installation': 'Water Pump Installation Services: Hydrofix Company Limited',
+  'borehole-repair': 'Borehole Repair & Maintenance: Hydrofix Company Limited',
+  'hydrofracture': 'Hydrofracture Services: Hydrofix Company Limited',
+  'water-treatment': 'Water Treatment Services: Hydrofix Company Limited',
+};
+
+const serviceOgDescriptions: Record<string, string> = {
+  'geophysical-survey': 'Ground assessment and subsurface investigation to identify optimal borehole locations using resistivity and electromagnetic methods.',
+  'borehole-drilling': 'Professional borehole drilling using maintained rigs suited to local geology, with casing, screen installation and development.',
+  'pump-installation': 'Pump selection, installation, testing and commissioning for new and existing borehole systems: submersible and surface pumps.',
+  'borehole-repair': 'Repair and rehabilitation of old boreholes and water pumps: casing repair, screen cleaning, pump replacement, and system diagnostics.',
+  'hydrofracture': 'Hydrofracturing to improve yield in low-producing boreholes by opening and extending fractures in the aquifer formation.',
+  'water-treatment': 'Treatment for hard water, iron, fluoride, and other quality concerns: filtration, softening, disinfection, and reverse osmosis systems.',
+};
+
+const heroBackgrounds: Record<string, string> = {
+  'geophysical-survey': '/images/geophysical-survey-results.jpeg',
+  'borehole-drilling': '/images/borehole-drilling-water-discharge.jpeg',
+  'pump-installation': '/images/borehole-pump-installation-base.jpeg',
+  'borehole-repair': '/images/borehole-field-inspection.jpeg',
+  'hydrofracture': '/images/drilling-rig-water-flow-closeup.jpeg',
+  'water-treatment': '/images/water-treatment-filtration-system.jpeg',
+};
+
+const cardImages: Record<string, string> = {
+  'geophysical-survey': '/images/geophysical-survey-results.jpeg',
+  'borehole-drilling': '/images/borehole-drilling-residential-site.jpeg',
+  'pump-installation': '/images/borehole-pump-field-installation.jpeg',
+  'borehole-repair': '/images/borehole-field-inspection.jpeg',
+  'hydrofracture': '/images/borehole-drilling-site-wide-view.jpeg',
+  'water-treatment': '/images/water-treatment-filtration-system.jpeg',
+};
+
+const bg = heroBackgrounds[slug] ?? heroBackgrounds['geophysical-survey'];
+const cd = cardImages[slug] ?? cardImages['geophysical-survey'];
+const cdAlt = service?.title ? `Hydrofix ${service.title.toLowerCase()} field work` : 'Hydrofix field work';
+const assets = { background: bg, card: cd, cardAlt: cdAlt };
+
+// Get related service details from central data source
+const relatedServiceDetails = service.relatedServices
+  .map((slug) => getServiceDetail(slug))
+  .filter((s): s is NonNullable<typeof s> => s !== undefined);
+---
+
+<SiteLayout
+  title={serviceSeoTitles[slug] ?? `${service.title}: HYDROFIX COMPANY LIMITED`}
+  description={serviceSeoDescriptions[slug] ?? `Hydrofix Company Limited: ${service.title}: ${service.shortDescription}`}
+  canonical={`https://hydrofix.com/services/${slug}/`}
+  ogTitle={serviceOgTitles[slug] ?? `${service.title}: HYDROFIX COMPANY LIMITED`}
+  ogDescription={serviceOgDescriptions[slug] ?? service.shortDescription}
+>
+
+    <main id="main-content">
+      <!-- ============ Immersive Hero ============ -->
+      <ImmersiveHero
+        title={getServiceHeroTitle(service.slug)}
+        description={getServiceHeroDescription(service.slug)}
+        background={assets.background}
+        cardImage={assets.card}
+        cardAlt={assets.cardAlt}
+        cardLabel="Field work"
+        primaryCta={{ text: 'Request a Quotation', href: '/quotation/' }}
+        secondaryCta={{ text: 'All Services', href: '/services/' }}
+        tilt={5}
+        cardSide="right"
+      />
+
+      <!-- ============ Overview (White) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="intro-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+              <div>
+                <h2 id="intro-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+                  About this service
+                </h2>
+              </div>
+              <div>
+                <p class="text-lg leading-relaxed text-[var(--hydrofix-primary)] sm:text-xl">
+                  {service.fullDescription}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Purpose (Sand Beige) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="purpose-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+                title="Purpose and applications"
+                description="Where and why this service is used."
+                size="md"
+              />
+            <div class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {service.purpose.map((item) => (
+                <div class="flex items-start gap-4">
+                  <span class="mt-1 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#131B8A] text-white">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <p class="text-base leading-relaxed text-[var(--hydrofix-primary)]">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Benefits (White) ============ -->
+      {service.benefits.length > 0 && (
+        <ScrollReveal>
+          <section class="content-section" aria-labelledby="benefits-heading">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+              <SectionHeading
+                title="Key benefits"
+                description="Practical advantages of choosing Hydrofix for this service."
+                size="md"
+              />
+              <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2">
+                {service.benefits.map((benefit) => (
+                  <div class="flex items-start gap-4">
+                    <span class="mt-0.5 flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#131B8A] text-white">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <p class="text-base leading-relaxed text-[var(--hydrofix-primary)]">{benefit}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </ScrollReveal>
+      )}
+
+      <!-- ============ Process / Methodology (Stone Grey) ============ -->
+      {service.process.length > 0 && (
+        <ScrollReveal>
+          <section class="content-section" aria-labelledby="process-heading">
+            <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+              <SectionHeading
+                title="How we deliver"
+                description="A structured process from assessment to handover."
+                size="md"
+              />
+              <ol class="mt-12 space-y-6">
+                {service.process.map((step, index) => (
+                  <li class="flex gap-4">
+                    <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-[#131B8A] text-sm font-semibold text-white">
+                      {index + 1}
+                    </span>
+                    <p class="pt-1 text-base leading-relaxed text-[var(--hydrofix-primary)]">{step}</p>
+                  </li>
+                ))}
+              </ol>
+              <p class="mt-8 text-sm text-[var(--hydrofix-primary)]/70">
+                Specific steps may vary based on site conditions and client requirements.
+              </p>
+            </div>
+          </section>
+        </ScrollReveal>
+      )}
+
+      <!-- ============ Related services (White) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="related-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Complementary water solutions"
+              description={`Services often combined with ${service.title.toLowerCase()}.`}
+            />
+            <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedServiceDetails.map((detail, index) => (
+                <ServiceCard
+                  title={detail.title}
+                  description={detail.shortDescription}
+                  href={`/services/${detail.slug}/`}
+                  iconSvg={detail.iconSvg}
+                  staggerIndex={index + 1}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ CTA (Light Section) ============ -->
+      <ScrollReveal>
+        <section class="content-section content-section--cta" aria-labelledby="cta-heading">
+          <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 id="cta-heading" class="apple-text-lg text-[var(--hydrofix-primary)]">
+              Ready to discuss your {service.title.toLowerCase()} project?
+            </h2>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--hydrofix-charcoal)]">
+              Request a quotation or contact us to discuss your requirements.
+            </p>
+            <ActionLinks />
+          </div>
+        </section>
+      </ScrollReveal>
+    </main>
+
+</SiteLayout>

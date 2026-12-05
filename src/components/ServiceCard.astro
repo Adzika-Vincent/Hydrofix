@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  /** Optional path to a local 64×64 service illustration SVG. */
+  iconSvg?: string;
+  staggerIndex?: number;
+}
+
+const { title, description, href, iconSvg, staggerIndex = 0 } = Astro.props;
+const revealDelay = staggerIndex > 0 ? `${Math.min(staggerIndex, 4) * 55}ms` : '80ms';
+---
+
+<a
+  href={href}
+  class:list={[
+    'service-card group relative flex h-full flex-col rounded-2xl border border-[var(--apple-hairline)] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[var(--hydrofix-royal-blue)] hover:shadow-lg sm:p-7',
+  ]}
+  data-reveal
+  style={`--reveal-delay: ${revealDelay}`}
+>
+  {iconSvg ? (
+    <img
+      src={iconSvg}
+      alt=""
+      width="64"
+      height="64"
+      loading="lazy"
+      class="mb-5 h-16 w-16 flex-none transition-transform duration-200 group-hover:scale-105"
+      aria-hidden="true"
+    />
+  ) : null}
+
+  <h3 class="text-lg font-semibold text-[var(--apple-ink)] transition-colors duration-200 group-hover:text-[var(--hydrofix-royal-blue)]">
+    {title}
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed text-[var(--hydrofix-slate-grey)]">
+    {description}
+  </p>
+
+  <span class="mt-auto inline-flex items-center pt-6 text-sm font-semibold text-[var(--hydrofix-royal-blue)]">
+    Learn more
+    <svg
+      class="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </svg>
+  </span>
+</a>

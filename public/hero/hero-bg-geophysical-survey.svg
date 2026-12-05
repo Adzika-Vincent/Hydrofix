@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0d55"/>
+      <stop offset="50%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Geophysical survey: traverses, probes, subsurface resistivity bands -->
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1.2" fill="none">
+    <!-- surface line with survey traverse points -->
+    <line x1="0" y1="420" x2="1920" y2="420" stroke="rgba(208,197,173,0.14)"/>
+    <g>
+      <circle cx="300" cy="420" r="6" fill="rgba(208,197,173,0.25)"/>
+      <circle cx="480" cy="420" r="6" fill="rgba(208,197,173,0.25)"/>
+      <circle cx="660" cy="420" r="6" fill="rgba(208,197,173,0.25)"/>
+      <circle cx="840" cy="420" r="6" fill="rgba(208,197,173,0.25)"/>
+      <circle cx="1020" cy="420" r="6" fill="rgba(208,197,173,0.25)"/>
+      <!-- probe legs -->
+      <line x1="480" y1="420" x2="560" y2="360"/>
+      <line x1="480" y1="420" x2="560" y2="360" stroke-width="0.6"/>
+      <rect x="540" y="350" width="40" height="14" rx="3"/>
+    </g>
+  </g>
+  <!-- Subsurface resistivity layer bands (curved) -->
+  <g fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1.2">
+    <path d="M0 540 C 400 500, 800 580, 1200 540 S 1700 500, 1920 540"/>
+    <path d="M0 640 C 400 600, 800 680, 1200 640 S 1700 600, 1920 640"/>
+    <path d="M0 740 C 400 710, 800 770, 1200 740 S 1700 710, 1920 740"/>
+    <path d="M0 840 C 400 815, 800 865, 1200 840 S 1700 815, 1920 840"/>
+  </g>
+  <!-- Aquifer anomaly highlight (resistivity low zone) -->
+  <g>
+    <ellipse cx="900" cy="660" rx="220" ry="70" fill="rgba(9,4,221,0.18)"/>
+    <ellipse cx="900" cy="660" rx="220" ry="70" fill="none" stroke="rgba(9,4,221,0.35)" stroke-width="1.5"/>
+    <text x="900" y="668" text-anchor="middle" font-family="sans-serif" font-size="22" fill="rgba(208,197,173,0.5)" letter-spacing="4">AQUIFER</text>
+  </g>
+  <!-- Drilling depth markers -->
+  <g stroke="rgba(208,197,173,0.2)" stroke-width="1">
+    <line x1="1500" y1="430" x2="1500" y2="850" stroke-dasharray="4 8"/>
+    <line x1="1490" y1="560" x2="1510" y2="560"/>
+    <line x1="1490" y1="700" x2="1510" y2="700"/>
+  </g>
+</svg>

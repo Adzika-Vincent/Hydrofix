@@ -1,0 +1,97 @@
+---
+import { company } from '../data/company';
+
+const year = new Date().getFullYear();
+
+const companyLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Projects', href: '/projects/' },
+];
+
+const serviceLinks = [
+  { label: 'Geophysical Survey', href: '/services/geophysical-survey/' },
+  { label: 'Borehole Drilling', href: '/services/borehole-drilling/' },
+  { label: 'Pump Installation', href: '/services/pump-installation/' },
+  { label: 'Borehole Repair', href: '/services/borehole-repair/' },
+  { label: 'Water Treatment', href: '/services/water-treatment/' },
+];
+---
+
+<footer class="border-t-4 border-[var(--hydrofix-primary)] bg-[var(--hydrofix-primary-dark)] text-white">
+  <div class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8 lg:py-8">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="/" aria-label="Hydrofix Company Limited — home" class="inline-flex">
+          <img
+            src="/android-chrome-512x512.png"
+            alt=""
+            width="512"
+            height="512"
+            class="h-16 w-16 rounded-full shadow-[0_4px_16px_rgba(0,0,0,0.35)] sm:h-20 sm:w-20"
+            aria-hidden="true"
+          />
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-relaxed text-white/80">
+          Water-sector services including geophysical survey, borehole drilling,
+          pump installation, repairs and water treatment.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h2>
+        <ul class="mt-4 space-y-2.5">
+          {companyLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white/90 transition-colors hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
+        <ul class="mt-4 space-y-2.5">
+          {serviceLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-white/90 transition-colors hover:text-white">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li>
+            <a
+              href={`mailto:${company.email}`}
+              class="block max-w-full break-all text-sm font-medium text-white underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              {company.email}
+            </a>
+          </li>
+          <li>
+            <a href="/contact/" class="text-sm font-medium text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline">
+              Contact page
+            </a>
+          </li>
+          <li>
+            <a href="/quotation/" class="inline-flex items-center gap-2 rounded-full bg-[var(--hydrofix-royal-blue)] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--hydrofix-deep-blue)]">
+              Request a quotation
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col gap-2 border-t border-white/20 pt-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} Hydrofix Company Limited. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

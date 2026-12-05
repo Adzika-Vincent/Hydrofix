@@ -1,0 +1,19 @@
+---
+import { getServiceDetail, serviceSlugs } from '../../data/services';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+
+export async function getStaticPaths() {
+  return serviceSlugs.map((slug) => ({
+    params: { slug },
+    props: { service: getServiceDetail(slug)! },
+  }));
+}
+
+const { service } = Astro.props;
+
+if (!service) {
+  return Astro.redirect('/services/');
+}
+---
+
+<ServiceDetail service={service} />

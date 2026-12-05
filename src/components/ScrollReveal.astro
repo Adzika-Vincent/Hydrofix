@@ -1,0 +1,43 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[className]}
+  data-reveal
+>
+  <slot />
+</div>
+
+<script>
+  const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+  if ('IntersectionObserver' in window && revealTargets.length > 0) {
+    document.documentElement.classList.add('has-scroll-reveal');
+
+    const reveal = (target: Element, currentObserver: IntersectionObserver) => {
+      target.classList.add('is-revealed');
+      currentObserver.unobserve(target);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            reveal(entry.target, currentObserver);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: '0px 0px 120px 0px' },
+    );
+
+    revealTargets.forEach((target, index) => {
+      target.style.setProperty('--reveal-offset', index % 2 === 0 ? '-48px' : '48px');
+      observer.observe(target);
+    });
+  }
+</script>

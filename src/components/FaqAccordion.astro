@@ -1,0 +1,254 @@
+---
+/**
+ * Pure-CSS FAQ Accordion using radio buttons + grid-template-rows
+ * Zero JavaScript — smooth simultaneous open/close with grid row interpolation
+ */
+interface Props {
+  index: number;
+  question: string;
+  answer?: string;
+  answerHtml?: string;
+  /** Shown below the accordion when there are data gaps flagged in the source. */
+  gapNote?: string;
+}
+
+const { index, question, answer, answerHtml, gapNote } = Astro.props;
+
+// Flatten multi-line paragraphs for readability.
+const plainAnswer = (answer || '').replace(/\n\s*/g, ' ');
+const renderedAnswer = answerHtml || `<p class="leading-relaxed text-[var(--hydrofix-charcoal)]">${plainAnswer}</p>`;
+
+const radioId = `faq-${index}`;
+const isFirst = index === 0;
+---
+
+<div class="faq-item">
+  <input
+    type="radio"
+    name="faq-group"
+    id={radioId}
+    class="faq-radio"
+    checked={isFirst}
+  />
+  <label for={radioId} class="faq-trigger">
+    <span class="faq-question">{question}</span>
+    <span class="faq-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-[var(--hydrofix-slate-grey)]">
+        <path class="horizontal-line" d="M6 12h12" stroke-width="2" stroke-linecap="round"/>
+        <path class="vertical-line" d="M12 6v12" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </span>
+  </label>
+  <div class="faq-panel">
+    <div class="faq-panel-inner faq-answer" set:html={renderedAnswer} />
+    {gapNote ? (
+      <p class="mt-4 text-xs italic text-[var(--hydrofix-slate-grey)]">
+        ⚠ {gapNote}
+      </p>
+    ) : null}
+  </div>
+</div>
+
+<style is:global>
+  /* ─── Pure-CSS Radio + Grid Accordion with Motion Graphics ──────── */
+
+  /* Shared motion tokens */
+  :root {
+    --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration: 0.55s;
+  }
+
+  /* ─── Layout ─────────────────────────────────────────────────────── */
+
+  .faq-wrapper {
+    /* Container for the whole FAQ list */
+  }
+
+  .faq-item {
+    background-color: white;
+    border-bottom: 1px solid var(--apple-hairline);
+    position: relative;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  /* Hide radio visually but keep it accessible */
+  .faq-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Trigger label — full-width clickable area */
+  .faq-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    text-align: left;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    font: inherit;
+    color: var(--hydrofix-primary-dark);
+  }
+
+  .faq-question {
+    font-size: 0.9375rem; /* 15px */
+    font-weight: 600;
+    color: var(--hydrofix-primary-dark);
+    transition: color 0.15s ease;
+  }
+
+  .faq-trigger:hover .faq-question {
+    color: var(--hydrofix-royal-blue);
+  }
+
+  .faq-trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--hydrofix-royal-blue);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  /* Icon styling */
+  .faq-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--hydrofix-slate-grey);
+    transition:
+      transform var(--duration) var(--ease-motion),
+      color var(--duration) var(--ease-motion);
+  }
+
+  .faq-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .horizontal-line,
+  .vertical-line {
+    transition:
+      transform var(--duration) var(--ease-motion),
+      opacity var(--duration) var(--ease-motion);
+    transform-origin: center;
+  }
+
+  /* ─── Smooth Grid Height Transition (Never Glitches) ───────────── */
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration) var(--ease-motion);
+    overflow: hidden;
+  }
+
+  .faq-radio:checked ~ .faq-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+    padding: 1.25rem 2rem 2.5rem 2rem;
+  }
+
+  /* ─── Motion-Graphics Vertical Push & Fade ───────────────────────── */
+
+  .faq-answer {
+    opacity: 0;
+    transform: translateY(-12px);
+    transition:
+      opacity 0.4s var(--ease-motion),
+      transform var(--duration) var(--ease-motion);
+  }
+
+  .faq-radio:checked ~ .faq-panel .faq-answer {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Smooth Icon Rotation & Morph ──────────────────────────────── */
+
+  .horizontal-line,
+  .vertical-line {
+    transition:
+      transform var(--duration) var(--ease-motion),
+      opacity var(--duration) var(--ease-motion);
+    transform-origin: center;
+  }
+
+  /* Closed: plus sign (both lines visible) */
+  .horizontal-line {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  .vertical-line {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  /* Open: minus sign (horizontal rotates, vertical collapses) */
+  .faq-radio:checked ~ .faq-trigger .horizontal-line {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+  .faq-radio:checked ~ .faq-trigger .vertical-line {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  /* Trigger hover/focus states */
+  .faq-trigger:hover .faq-question,
+  .faq-trigger:focus-visible .faq-question {
+    color: var(--hydrofix-royal-blue);
+  }
+
+  .faq-trigger:hover .faq-icon,
+  .faq-trigger:focus-visible .faq-icon {
+    color: var(--hydrofix-royal-blue);
+  }
+
+  .faq-trigger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--hydrofix-royal-blue);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+
+  /* ─── Item styling ───────────────────────────────────────────────── */
+
+  .faq-item {
+    background-color: white;
+    border-bottom: 1px solid var(--apple-hairline);
+    border-radius: 10%;
+  }
+  .faq-item:first-child {
+    border-top-left-radius: 10%;
+    border-top-right-radius: 10%;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 10%;
+    border-bottom-right-radius: 10%;
+  }
+
+  /* ─── Reduced motion ─────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel,
+    .faq-answer,
+    .horizontal-line,
+    .vertical-line {
+      transition: none;
+    }
+  }
+</style>

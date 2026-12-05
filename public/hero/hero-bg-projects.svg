@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0c52"/>
+      <stop offset="55%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Projects / portfolio: an illustrative, clearly-not-real project grid
+       of placeholder tiles over a faint site topography. -->
+  <!-- faint contour lines -->
+  <g stroke="rgba(208,197,173,0.05)" stroke-width="1" fill="none">
+    <path d="M0 300 C 400 260, 900 340, 1400 300 S 1800 260, 1920 300"/>
+    <path d="M0 420 C 400 380, 900 460, 1400 420 S 1800 380, 1920 420"/>
+  </g>
+  <!-- portfolio tiles -->
+  <g stroke="rgba(255,255,255,0.08)" stroke-width="1.4" fill="none">
+    <rect x="360" y="480" width="300" height="220" rx="10" fill="rgba(106,116,122,0.10)"/>
+    <rect x="720" y="480" width="300" height="220" rx="10" fill="rgba(106,116,122,0.10)"/>
+    <rect x="1080" y="480" width="300" height="220" rx="10" fill="rgba(106,116,122,0.10)"/>
+  </g>
+  <!-- each tile has an illustrative icon + "Illustrative" marker -->
+  <g>
+    <!-- tile 1: survey -->
+    <circle cx="510" cy="580" r="40" fill="rgba(9,4,221,0.16)" stroke="rgba(208,197,173,0.28)" stroke-width="1.4"/>
+    <path d="M490 580 L530 580 M510 560 L510 600" stroke="rgba(208,197,173,0.4)" stroke-width="1.4"/>
+    <text x="510" y="645" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(208,197,173,0.5)">Survey</text>
+    <!-- tile 2: drilling -->
+    <circle cx="870" cy="580" r="40" fill="rgba(9,4,221,0.16)" stroke="rgba(208,197,173,0.28)" stroke-width="1.4"/>
+    <line x1="870" y1="560" x2="870" y2="600" stroke="rgba(208,197,173,0.4)" stroke-width="1.4"/>
+    <path d="M858 600 L870 588 L882 600" stroke="rgba(208,197,173,0.4)" stroke-width="1.4" fill="none"/>
+    <text x="870" y="645" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(208,197,173,0.5)">Drilling</text>
+    <!-- tile 3: treatment -->
+    <circle cx="1230" cy="580" r="40" fill="rgba(9,4,221,0.16)" stroke="rgba(208,197,173,0.28)" stroke-width="1.4"/>
+    <path d="M1230 562 c 14 20 14 30 0 30 s -14 -10 0 -30 Z" fill="rgba(208,197,173,0.28)" stroke="none"/>
+    <text x="1230" y="645" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(208,197,173,0.5)">Treatment</text>
+  </g>
+  <!-- explicit illustration disclaimer marker -->
+  <g>
+    <rect x="360" y="430" width="110" height="30" rx="15" fill="rgba(9,4,221,0.4)" stroke="rgba(208,197,173,0.3)" stroke-width="1"/>
+    <text x="415" y="450" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(255,255,255,0.85)" letter-spacing="1">ILLUSTRATIVE</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1f70"/>
+      <stop offset="100%" stop-color="#0a0f55"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#cardBg)"/>
+  <!-- About: team + water infrastructure illustration -->
+  <g transform="translate(60,80)">
+    <rect x="0" y="0" width="480" height="560" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(208,197,173,0.22)" stroke-width="2"/>
+    <!-- three capability pillars -->
+    <g>
+      <!-- pillar 1: personnel -->
+      <circle cx="110" cy="150" r="55" fill="rgba(9,4,221,0.25)" stroke="rgba(208,197,173,0.35)" stroke-width="2"/>
+      <g stroke="rgba(255,255,255,0.75)" stroke-width="3" fill="none">
+        <circle cx="110" cy="130" r="16"/>
+        <path d="M80 175 C 80 155 140 155 140 175"/>
+      </g>
+      <text x="110" y="235" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.75)">Expert team</text>
+      <!-- pillar 2: equipment -->
+      <circle cx="240" cy="150" r="55" fill="rgba(9,4,221,0.25)" stroke="rgba(208,197,173,0.35)" stroke-width="2"/>
+      <g stroke="rgba(255,255,255,0.75)" stroke-width="3" fill="none">
+        <circle cx="240" cy="150" r="20"/>
+        <line x1="240" y1="126" x2="240" y2="110"/>
+        <line x1="264" y1="150" x2="280" y2="150"/>
+        <line x1="240" y1="174" x2="240" y2="190"/>
+        <line x1="216" y1="150" x2="200" y2="150"/>
+      </g>
+      <text x="240" y="235" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.75)">Maintained rig</text>
+      <!-- pillar 3: end-to-end -->
+      <circle cx="370" cy="150" r="55" fill="rgba(9,4,221,0.25)" stroke="rgba(208,197,173,0.35)" stroke-width="2"/>
+      <g stroke="rgba(255,255,255,0.75)" stroke-width="3" fill="none">
+        <path d="M345 130 L360 170 L380 130"/>
+        <line x1="345" y1="145" x2="380" y2="145"/>
+      </g>
+      <text x="370" y="235" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.75)">End to end</text>
+    </g>
+    <!-- mission band -->
+    <g transform="translate(40,300)">
+      <rect x="0" y="0" width="400" height="120" rx="12" fill="rgba(106,116,122,0.12)" stroke="rgba(208,197,173,0.2)" stroke-width="1.5"/>
+      <text x="200" y="45" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff" letter-spacing="1">Reliable water, delivered</text>
+      <text x="200" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" fill="rgba(208,197,173,0.7)">From first survey to commissioning</text>
+    </g>
+  </g>
+  <g>
+    <rect x="60" y="660" width="480" height="40" rx="20" fill="rgba(9,4,221,0.5)" stroke="rgba(208,197,173,0.25)" stroke-width="1.5"/>
+    <text x="300" y="685" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#ffffff" letter-spacing="2">WHY HYDROFIX</text>
+  </g>
+</svg>

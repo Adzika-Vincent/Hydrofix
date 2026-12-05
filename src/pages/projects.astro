@@ -1,0 +1,100 @@
+﻿---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ActionLinks from '../components/ActionLinks.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ImmersiveHero from '../components/ImmersiveHero.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../data/projects';
+
+const projects = getProjects();
+
+const capabilities = [
+  { title: 'Survey & Siting', description: 'Geophysical assessment to identify optimal borehole locations and reduce drilling risk.' },
+  { title: 'Drilling & Construction', description: 'Borehole drilling, casing, screening, gravel packing and development to industry standards.' },
+  { title: 'Pump Systems', description: 'Pump selection, installation, testing and commissioning for reliable water delivery.' },
+  { title: 'Rehabilitation & Treatment', description: 'Borehole repair, hydrofracture for yield improvement, and water quality treatment systems.' },
+];
+---
+
+<SiteLayout
+  title="Our Projects & Field Work — Hydrofix Company Limited"
+  description="Field photography from Hydrofix Company Limited's water-sector work."
+  canonical="https://hydrofix.com/projects/"
+  ogDescription="Field photography from Hydrofix Company Limited's water-sector work."
+>
+
+    <main id="main-content">
+      <!-- Immersive Hero -->
+      <ImmersiveHero
+        title="Our Projects and Field Work"
+        description="Photographs from Hydrofix water-sector field work."
+        background="/images/elevated-water-storage-tower.jpeg"
+        cardImage="/images/borehole-drilling-residential-site.jpeg"
+        cardAlt="Hydrofix field work"
+        cardLabel="Field work"
+        primaryCta={{ text: 'Request a Quotation', href: '/quotation/' }}
+        secondaryCta={{ text: 'View Our Services', href: '/services/' }}
+        tilt={-4}
+        cardSide="right"
+      />
+
+      <!-- Capabilities (White) -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="capabilities-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Project delivery capabilities"
+              description="Hydrofix executes water projects across the full lifecycle — from initial survey through commissioning and ongoing maintenance."
+              size="md"
+            />
+            <div class="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+              {capabilities.map((item) => (
+                <div>
+                  <h3 class="text-lg font-semibold text-[var(--hydrofix-primary)]">{item.title}</h3>
+                  <p class="mt-2 text-base leading-relaxed text-[var(--hydrofix-mid-grey)]">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- Gallery (Sand Beige) -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="gallery-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Field photography"
+              description="Photographs from Hydrofix water-sector operations."
+              size="md"
+            />
+
+            <div class="mt-12" id="projects-grid">
+              <div class="project-columns" role="list">
+                {projects.map((project, index) => (
+                  <ProjectCard project={project} staggerIndex={index + 1} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- CTA (Light Section) -->
+      <ScrollReveal>
+        <section class="content-section content-section--cta" aria-labelledby="cta-heading">
+          <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 id="cta-heading" class="apple-text-lg text-[var(--hydrofix-primary)]">
+              Have a water project in mind?
+            </h2>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--hydrofix-charcoal)]">
+              Request a quotation for your project, or contact us to discuss your requirements.
+            </p>
+            <ActionLinks />
+          </div>
+        </section>
+      </ScrollReveal>
+    </main>
+
+</SiteLayout>

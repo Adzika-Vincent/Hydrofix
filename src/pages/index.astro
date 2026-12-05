@@ -1,0 +1,191 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ActionLinks from '../components/ActionLinks.astro';
+import ImmersiveHero from '../components/ImmersiveHero.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { getProjects } from '../data/projects';
+import { getAllServiceDetails } from '../data/services';
+import { faqs } from '../data/faq';
+
+const projects = getProjects();
+const featuredProjects = projects.slice(0, 3);
+
+const services = getAllServiceDetails();
+---
+
+<SiteLayout
+  title="Hydrofix Company Limited | Borehole Drilling & Water Solutions in Ghana"
+  description="Hydrofix Company Limited provides geophysical surveys, borehole drilling, water pump installation, borehole repairs, hydrofracture and water treatment services in Ghana."
+  canonical="https://hydrofix.com/"
+>
+
+    <main id="main-content">
+      <!-- ============ Immersive Hero ============ -->
+      <ImmersiveHero
+        title="LIFE FROM THE ROCKS"
+        description="Hydrofix Company Limited provides professional water solutions, from geophysical surveys and borehole drilling to pump installation, borehole repairs, hydrofracture and water treatment services."
+        background="/images/borehole-drilling-operation-workers.jpeg"
+        cardImage="/images/borehole-water-discharge.jpeg"
+        cardAlt="Borehole drilling operation with water discharge at a Hydrofix project site"
+        primaryCta={{ text: 'Request a Quotation', href: '/quotation/' }}
+        secondaryCta={{ text: 'Explore Our Services', href: '/services/' }}
+        tilt={5}
+        cardSide="right"
+        titleClass="home-hero-title"
+        brand="HYDROFIX COMPANY LIMITED"
+      />
+
+      <!-- ============ Services (Sand Beige) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="services-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+              <h2 id="services-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+                Our Services
+              </h2>
+              <p class="mt-4 text-lg leading-relaxed text-[var(--hydrofix-mid-grey)]">
+                Six core services covering the full water-supply lifecycle.
+              </p>
+            </div>
+
+            <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => (
+                <ServiceCard
+                  title={service.title}
+                  description={service.description}
+                  href={service.href}
+                  iconSvg={service.iconSvg}
+                  staggerIndex={index + 1}
+                />
+              ))}
+            </div>
+
+            <div class="mt-14">
+              <a
+                href="/services/"
+                class="inline-flex items-center gap-2 rounded-full border border-[var(--hydrofix-deep-blue)] px-7 py-3.5 text-sm font-semibold text-[var(--hydrofix-deep-blue)] transition-colors duration-200 hover:bg-[var(--hydrofix-deep-blue)] hover:text-white"
+              >
+                View all services
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ About (Sand Beige) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="about-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+              <h2 id="about-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+                About Hydrofix Company Limited
+              </h2>
+              <p class="mt-4 text-lg leading-relaxed text-[var(--hydrofix-mid-grey)]">
+                Hydrofix Company Limited is a leading water solutions provider in Ghana, specializing in
+                geophysical surveys, borehole drilling, pump installation, borehole repair and maintenance,
+                hydrofracture services, and water treatment. With years of experience and a commitment to
+                excellence, we deliver reliable, sustainable water solutions tailored to the unique needs
+                of our clients across residential, commercial, agricultural, and institutional sectors.
+              </p>
+            </div>
+            <div class="mt-10">
+              <a
+                href="/about/"
+                class="inline-flex items-center gap-2 rounded-full border border-[var(--hydrofix-deep-blue)] px-7 py-3.5 text-sm font-semibold text-[var(--hydrofix-deep-blue)] transition-colors duration-200 hover:bg-[var(--hydrofix-deep-blue)] hover:text-white"
+              >
+                Learn more about us
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Projects (Stone Grey) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="projects-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+              <h2 id="projects-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+                Featured Projects
+              </h2>
+              <p class="mt-4 text-lg leading-relaxed text-[var(--hydrofix-primary)]/80">
+                A glimpse of Hydrofix field work.
+              </p>
+            </div>
+
+            <!-- Responsive independent-column layout for featured projects -->
+            <div class="project-columns mt-14">
+              {featuredProjects.map((project) => (
+                <ProjectCard project={project} />
+              ))}
+            </div>
+
+            <div class="mt-14">
+              <a
+                href="/projects/"
+                class="inline-flex items-center gap-2 rounded-full border border-[var(--hydrofix-deep-blue)] px-7 py-3.5 text-sm font-semibold text-[var(--hydrofix-deep-blue)] transition-colors duration-200 hover:bg-[var(--hydrofix-deep-blue)] hover:text-white"
+              >
+                View projects
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ FAQ (Sand Beige) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="faq-heading">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 id="faq-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+              Frequently Asked Questions
+            </h2>
+            <p class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--hydrofix-mid-grey)]">
+              Common questions about our services, timelines, and how we approach each water project.
+            </p>
+            <div class="mt-10 rounded-2xl border border-[var(--apple-hairline)] bg-white shadow-sm divide-y divide-[var(--apple-hairline)] faq-wrapper">
+              {faqs.map((faq, index) => (
+                <FaqAccordion
+                  index={index}
+                  question={faq.question}
+                  answer={faq.answer}
+                  answerHtml={faq.answerHtml}
+                  gapNote={faq.gapNote}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Contact / Quotation CTA (Light Section) ============ -->
+      <ScrollReveal>
+        <section class="content-section content-section--cta" aria-labelledby="contact-heading">
+          <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 id="contact-heading" class="apple-text-lg text-[var(--hydrofix-primary)]">
+              Ready to discuss your water project?
+            </h2>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--hydrofix-charcoal)]">
+              Request a quotation or email us directly at Hydrofixcompanylimited@gmail.com
+            </p>
+            <ActionLinks />
+          </div>
+        </section>
+      </ScrollReveal>
+    </main>
+
+</SiteLayout>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0c52"/>
+      <stop offset="55%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Hydrofracture: fractured rock formation, packers isolating an interval,
+       pressure injection opening the fractures -->
+  <!-- borehole shaft -->
+  <g>
+    <rect x="880" y="220" width="80" height="620" fill="rgba(106,116,122,0.12)"/>
+    <rect x="880" y="220" width="80" height="620" fill="none" stroke="rgba(208,197,173,0.22)" stroke-width="1.5"/>
+  </g>
+  <!-- packers isolating the target interval -->
+  <g>
+    <rect x="872" y="480" width="96" height="40" rx="6" fill="rgba(208,197,173,0.18)"/>
+    <rect x="872" y="660" width="96" height="40" rx="6" fill="rgba(208,197,173,0.18)"/>
+    <text x="888" y="504" font-family="sans-serif" font-size="12" fill="rgba(208,197,173,0.55)">PACKER</text>
+  </g>
+  <!-- treated zone between packers -->
+  <g>
+    <rect x="880" y="520" width="80" height="140" fill="rgba(9,4,221,0.22)"/>
+    <!-- fracture propagation: radial cracks opening into the formation -->
+    <g stroke="rgba(208,197,173,0.4)" stroke-width="1.6" fill="none">
+      <path d="M960 560 L1120 540"/>
+      <path d="M960 580 L1180 580"/>
+      <path d="M960 600 L1120 620"/>
+      <path d="M800 560 L640 540"/>
+      <path d="M800 580 L580 580"/>
+      <path d="M800 600 L640 620"/>
+    </g>
+    <!-- pressure waves radiating outward -->
+    <g stroke="rgba(255,255,255,0.10)" stroke-width="1.2" fill="none">
+      <circle cx="920" cy="580" r="120"/>
+      <circle cx="920" cy="580" r="180"/>
+      <circle cx="920" cy="580" r="240"/>
+    </g>
+    <text x="920" y="584" text-anchor="middle" font-family="sans-serif" font-size="14" fill="rgba(208,197,173,0.6)" letter-spacing="1">INJECTION</text>
+  </g>
+  <!-- high-pressure pump + manifold above -->
+  <g stroke="rgba(208,197,173,0.28)" stroke-width="1.5" fill="none">
+    <rect x="980" y="300" width="90" height="60" rx="5" fill="rgba(255,255,255,0.04)"/>
+    <line x1="1025" y1="360" x2="1025" y2="440"/>
+    <path d="M1025 440 L920 480" />
+    <line x1="920" y1="360" x2="920" y2="480"/>
+    <text x="1025" y="335" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(208,197,173,0.5)">HP PUMP</text>
+  </g>
+</svg>

@@ -1,0 +1,801 @@
+@import "tailwindcss";
+
+/*
+ * =============================================================================
+ * HYDROFIX BRAND PALETTE — NEW APPROVED COLOURS
+ * =============================================================================
+ * Primary navy extracted from client reference image.
+ * The entire site now uses this single navy as the brand anchor colour.
+ */
+@theme {
+  /* Primary navy — the client-approved core colour */
+  --color-hydro-navy: #0a2e52;
+  --color-hydro-navy-dark: #071f3a; /* hover / pressed state */
+
+  /* Supporting palette */
+  --color-hydro-white: #ffffff;
+  --color-hydro-light-grey: #f4f7fa;
+  --color-hydro-navy-soft: #eef3f8; /* 12% navy tint for section backgrounds */
+  --color-hydro-charcoal: #1a1a2e; /* primary text on light backgrounds */
+  --color-hydro-mid-grey: #4b5563; /* secondary text & muted elements */
+  --color-hydro-border: #e5e9f0; /* borders & dividers */
+}
+
+/*
+ * =============================================================================
+ * HYDROFIX OFFICIAL BRAND TOKENS (legacy names preserved, mapped to navy)
+ * =============================================================================
+ * These tokens maintain compatibility with existing markup while updating
+ * the visual identity to the approved navy-blue system.
+ */
+@theme {
+  /* Former royal blue → now the approved navy */
+  --hydrofix-primary: #0a2e52;
+  --hydrofix-primary-dark: #071f3a;
+
+  /* Paired CTA colour hierarchy (Deep Blue primary / Navy secondary) */
+  --hydrofix-deep-blue-paired: #13188c;
+  --hydrofix-secondary-navy: #0b2545;
+  --hydrofix-secondary-navy-dark: #081d38; /* hover state for navy secondary */
+
+  /* Soft tint versions for alternating section backgrounds */
+  --hydrofix-soft: #dce3eb;        /* approved main section background */
+  --hydrofix-stone-grey-soft: #dce3eb;   /* light neutral surface (same as soft) */
+  --hydrofix-sand-beige-soft: #dce3eb;   /* warm light surface (unified) */
+  --hydrofix-deep-blue-soft: #c5d6ea;    /* darker navy tint for dark sections */
+
+  /* Legacy aliases (deprecated — prefer --hydrofix-primary) */
+  --hydrofix-royal-blue: #0a2e52;
+  --hydrofix-deep-blue: #071f3a;
+  --hydrofix-stone-grey: #0a2e52;
+  --hydrofix-sand-beige: #eef3f8;
+  --hydrofix-slate-grey: #4b5563;
+  --hydrofix-charcoal: #1a1a2e;    /* primary body text on light backgrounds */
+  --hydrofix-mid-grey: #4b5563;    /* secondary/muted text */
+}
+
+/*
+ * =============================================================================
+ * APPLE-INSPIRED DESIGN SYSTEM TOKENS
+ * =============================================================================
+ */
+@theme {
+  /* ==========================================================================
+   * Apple-Inspired Colors
+   * ========================================================================== */
+  --apple-action-blue: #0066cc;
+  --apple-focus-blue: #0071e3;
+  --apple-sky-link-blue: #2997ff;
+  --apple-ink: #1d1d1f;
+  --apple-body: #1d1d1f;
+  --apple-body-muted: #cccccc;
+  --apple-ink-muted-80: #333333;
+  --apple-ink-muted-48: #7a7a7a;
+  --apple-canvas: #ffffff;
+  --apple-canvas-parchment: #f5f5f7;
+  --apple-surface-pearl: #fafafc;
+  --apple-surface-tile-1: #272729;
+  --apple-surface-tile-2: #2a2a2c;
+  --apple-surface-tile-3: #252527;
+  --apple-surface-black: #000000;
+  --apple-surface-chip-translucent: #d2d2d7;
+  --apple-divider-soft: #f0f0f0;
+  --apple-hairline: #e0e0e0;
+
+  /* ==========================================================================
+   * Spacing Scale
+   * ========================================================================== */
+  --apple-spacing-xxs: 4px;
+  --apple-spacing-xs: 8px;
+  --apple-spacing-sm: 12px;
+  --apple-spacing-md: 17px;
+  --apple-spacing-lg: 24px;
+  --apple-spacing-xl: 32px;
+  --apple-spacing-xxl: 48px;
+  --apple-spacing-section: 80px;
+
+  /* ==========================================================================
+   * Border Radii
+   * ========================================================================== */
+  --apple-rounded-none: 0px;
+  --apple-rounded-xs: 5px;
+  --apple-rounded-sm: 8px;
+  --apple-rounded-md: 11px;
+  --apple-rounded-lg: 18px;
+  --apple-rounded-pill: 9999px;
+  --apple-rounded-full: 9999px;
+
+  /* ==========================================================================
+   * Animation Tokens
+   * ========================================================================== */
+  --apple-animation-duration-fast: 150ms;
+  --apple-animation-duration-normal: 200ms;
+  --apple-animation-duration-slow: 300ms;
+  --apple-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --apple-easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --apple-easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ==========================================================================
+   * Typography Scale
+   * ========================================================================== */
+  --apple-font-display: 56px;
+  --apple-font-display-weight: 600;
+  --apple-font-display-tracking: -0.02em;
+  --apple-font-lg: 40px;
+  --apple-font-lg-weight: 600;
+  --apple-font-md: 34px;
+  --apple-font-md-weight: 600;
+  --apple-font-md-tracking: -0.02em;
+  --apple-font-lead: 28px;
+  --apple-font-lead-weight: 400;
+  --apple-font-lead-airy: 24px;
+  --apple-font-lead-airy-weight: 300;
+  --apple-font-tagline: 21px;
+  --apple-font-tagline-weight: 600;
+  --apple-font-tagline-tracking: 0.015em;
+  --apple-font-body: 17px;
+  --apple-font-body-weight: 400;
+  --apple-font-body-line-height: 1.5;
+  --apple-font-body-tracking: -0.01em;
+  --apple-font-body-strong: 17px;
+  --apple-font-body-strong-weight: 600;
+  --apple-font-caption: 14px;
+  --apple-font-caption-weight: 400;
+  --apple-font-caption-line-height: 1.43;
+  --apple-font-caption-strong: 14px;
+  --apple-font-caption-strong-weight: 600;
+  --apple-font-button-large: 18px;
+  --apple-font-button-large-weight: 300;
+  --apple-font-button-large-line-height: 1.0;
+  --apple-font-button-utility: 14px;
+  --apple-font-button-utility-weight: 400;
+  --apple-font-button-utility-line-height: 1.29;
+  --apple-font-fine-print: 12px;
+  --apple-font-fine-print-weight: 400;
+  --apple-font-micro-legal: 10px;
+  --apple-font-nav-link: 12px;
+  --apple-font-nav-link-weight: 400;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-hydro-white);
+    color: var(--color-hydro-charcoal);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  main {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--hydrofix-primary);
+    color: var(--color-hydro-white);
+  }
+
+  :where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--hydrofix-primary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    footer :where(a, button):focus-visible {
+      outline-color: white;
+    }
+  }
+}
+
+@layer components {
+  /* =============================================================================
+   * APPLE-INSPIRED TYPOGRAPHY UTILITY CLASSES
+   * =============================================================================
+   * These utility classes apply the Apple-inspired typography tokens defined
+   * in the @theme section. Tailwind doesn't auto-generate utilities for custom
+   * theme values, so we define them explicitly here.
+   */
+
+  /* Display / Hero Headings */
+  .apple-text-display {
+    font-size: clamp(2.25rem, 5vw, var(--apple-font-display));
+    font-weight: var(--apple-font-display-weight);
+    letter-spacing: var(--apple-font-display-tracking);
+    line-height: 1.07;
+  }
+
+  .apple-text-lg {
+    font-size: clamp(2rem, 4vw, var(--apple-font-lg));
+    font-weight: var(--apple-font-lg-weight);
+    line-height: 1.1;
+  }
+
+  .apple-text-md {
+    font-size: clamp(1.75rem, 3vw, var(--apple-font-md));
+    font-weight: var(--apple-font-md-weight);
+    letter-spacing: var(--apple-font-md-tracking);
+    line-height: 1.47;
+  }
+
+  .apple-text-lead {
+    font-size: var(--apple-font-lead);
+    font-weight: var(--apple-font-lead-weight);
+    line-height: 1.14;
+  }
+
+  .apple-text-lead-airy {
+    font-size: var(--apple-font-lead-airy);
+    font-weight: var(--apple-font-lead-airy-weight);
+    line-height: 1.5;
+  }
+
+  .apple-text-tagline {
+    font-size: var(--apple-font-tagline);
+    font-weight: var(--apple-font-tagline-weight);
+    letter-spacing: var(--apple-font-tagline-tracking);
+    line-height: 1.19;
+  }
+
+  /* Body Text */
+  .apple-text-body {
+    font-size: var(--apple-font-body);
+    font-weight: var(--apple-font-body-weight);
+    line-height: var(--apple-font-body-line-height);
+    letter-spacing: var(--apple-font-body-tracking);
+  }
+
+  .apple-text-body-strong {
+    font-size: var(--apple-font-body-strong);
+    font-weight: var(--apple-font-body-strong-weight);
+    letter-spacing: var(--apple-font-body-tracking);
+  }
+
+  /* Caption / Small Text */
+  .apple-text-caption {
+    font-size: var(--apple-font-caption);
+    font-weight: var(--apple-font-caption-weight);
+    line-height: var(--apple-font-caption-line-height);
+  }
+
+  .apple-text-caption-strong {
+    font-size: var(--apple-font-caption-strong);
+    font-weight: var(--apple-font-caption-strong-weight);
+  }
+
+  /* Button Text */
+  .apple-text-button-large {
+    font-size: var(--apple-font-button-large);
+    font-weight: var(--apple-font-button-large-weight);
+    line-height: var(--apple-font-button-large-line-height);
+  }
+
+  .apple-text-button-utility {
+    font-size: var(--apple-font-button-utility);
+    font-weight: var(--apple-font-button-utility-weight);
+    line-height: var(--apple-font-button-utility-line-height);
+  }
+
+  .apple-text-fine-print {
+    font-size: var(--apple-font-fine-print);
+    font-weight: var(--apple-font-fine-print-weight);
+  }
+
+  .apple-text-micro-legal {
+    font-size: var(--apple-font-micro-legal);
+    font-weight: var(--apple-font-micro-legal-weight);
+  }
+
+  .apple-text-nav-link {
+    font-size: var(--apple-font-nav-link);
+    font-weight: var(--apple-font-nav-link-weight);
+  }
+
+  /* =============================================================================
+   * HYDROFIX BRAND PALETTE UTILITIES (UPDATED FOR NAVY BLUE)
+   * =============================================================================
+   */
+}
+
+/* Consistent section rhythm across pages. */
+.content-section {
+  padding-block: clamp(4rem, 7vw, 6rem);
+  background-color: var(--color-hydro-white);
+}
+
+.content-section--cta {
+  position: relative;
+  overflow: hidden;
+}
+
+main > [data-reveal]:nth-of-type(even) > .content-section:not(.content-section--cta) {
+  background-color: var(--color-hydro-light-grey);
+}
+
+@media (max-width: 767px) {
+  html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Motion is progressively enhanced: content stays visible without JavaScript. */
+html.has-scroll-reveal [data-reveal] {
+  transition:
+    opacity 1000ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1000ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: var(--reveal-delay, 80ms);
+}
+
+html.has-scroll-reveal [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(var(--reveal-offset, -48px), 0, 0) scale(0.99);
+}
+
+html.has-scroll-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-scroll-reveal [data-reveal] {
+    transition: none;
+  }
+
+  html.has-scroll-reveal [data-reveal]:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0ms;
+  }
+}
+
+/*
+ * Decorative blueprint grid.
+ */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 46 82 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 46 82 / 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/*
+ * =============================================================================
+ * HYDROFIX BRAND PALETTE UTILITIES (UPDATED FOR NAVY BLUE)
+ * =============================================================================
+ */
+
+/* Colour — text & background */
+.hydrofix-text-primary    { color: var(--hydrofix-primary); }
+.hydrofix-bg-primary      { background-color: var(--hydrofix-primary); }
+.hydrofix-bg-primary-hover:hover { background-color: var(--hydrofix-primary-dark); }
+.hydrofix-text-deep       { color: var(--hydrofix-primary-dark); }
+.hydrofix-bg-deep         { background-color: var(--hydrofix-primary-dark); }
+.hydrofix-bg-soft         { background-color: var(--hydrofix-soft); }
+.hydrofix-text-mid-grey   { color: var(--hydrofix-mid-grey); }
+.hydrofix-border-primary  { border-color: var(--hydrofix-primary); }
+
+/* Readable text on a brand surface */
+.hydrofix-text-on-dark { color: var(--color-hydro-white); }
+
+/* Focus ring on brand surfaces */
+.hydrofix-focus-ring {
+  outline: 2px solid var(--hydrofix-primary);
+  outline-offset: 2px;
+}
+
+/* Primary brand button — Deep Blue (#13188C) with fluid water fill */
+.hydrofix-btn-primary {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  background-color: var(--hydrofix-deep-blue-paired);
+  color: #ffffff;
+  border-radius: 9999px;
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Rising Water Fill Layer */
+.hydrofix-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  transform: translateY(102%);
+  border-radius: inherit;
+  z-index: -1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Sheen Glint */
+.hydrofix-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  z-index: -1;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrofix-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.4);
+}
+
+.hydrofix-btn-primary:hover::before {
+  transform: translateY(0);
+}
+
+.hydrofix-btn-primary:hover::after {
+  left: 140%;
+}
+
+.hydrofix-btn-primary:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.hydrofix-btn-primary:focus-visible {
+  outline: 2px solid var(--hydrofix-deep-blue-paired);
+  outline-offset: 2px;
+}
+
+/* Arrow / Icon Spring Glide inside Primary Button */
+.hydrofix-btn-primary svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hydrofix-btn-primary:hover svg {
+  transform: translateX(5px);
+}
+
+/* Secondary brand button (outlined pill on a light surface) */
+.hydrofix-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  color: var(--hydrofix-primary);
+  background-color: transparent;
+  border: 1px solid var(--hydrofix-primary);
+  border-radius: 9999px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrofix-btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hydrofix-primary);
+  transform: translateY(102%);
+  border-radius: inherit;
+  z-index: -1;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrofix-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(19, 24, 140, 0.35);
+  color: #ffffff;
+}
+
+.hydrofix-btn-secondary:hover::before {
+  transform: translateY(0);
+}
+
+.hydrofix-btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.hydrofix-btn-secondary:focus-visible {
+  outline: 2px solid var(--hydrofix-primary);
+  outline-offset: 2px;
+}
+
+.hydrofix-btn-secondary svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hydrofix-btn-secondary:hover svg {
+  transform: translateX(5px);
+}
+
+/* Paired CTA secondary — navy fill button (Deep Blue / Navy hierarchy) */
+.hydrofix-btn-secondary-navy {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  background-color: var(--hydrofix-secondary-navy);
+  color: #ffffff;
+  border: 1px solid var(--hydrofix-secondary-navy);
+  border-radius: 9999px;
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Rising Water Fill Layer */
+.hydrofix-btn-secondary-navy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  transform: translateY(102%);
+  border-radius: inherit;
+  z-index: -1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light Sheen Glint */
+.hydrofix-btn-secondary-navy::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  z-index: -1;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hydrofix-btn-secondary-navy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.4);
+}
+
+.hydrofix-btn-secondary-navy:hover::before {
+  transform: translateY(0);
+}
+
+.hydrofix-btn-secondary-navy:hover::after {
+  left: 140%;
+}
+
+.hydrofix-btn-secondary-navy:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+.hydrofix-btn-secondary-navy:focus-visible {
+  outline: 2px solid var(--hydrofix-secondary-navy);
+  outline-offset: 2px;
+}
+
+.hydrofix-btn-secondary-navy svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hydrofix-btn-secondary-navy:hover svg {
+  transform: translateX(5px);
+}
+
+/* Inline "Learn More" Link Underline Expand */
+.btn-link,
+.hydrofix-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--hydrofix-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-link::after,
+.hydrofix-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-link:hover::after,
+.hydrofix-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-link svg,
+.hydrofix-link svg {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-link:hover svg,
+.hydrofix-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* Brand section surfaces */
+.hydrofix-section-dark {
+  background-color: var(--hydrofix-primary-dark);
+  color: #ffffff;
+}
+.hydrofix-section-neutral {
+  background-color: var(--hydrofix-soft);
+}
+
+/* Dynamic viewport height utilities for mobile browsers */
+@media (min-width: 1024px) {
+  .min-h-screen-alt {
+    min-height: 100vh;
+  }
+}
+
+@supports (height: 100svh) {
+  .min-h-screen-alt {
+    min-height: 100svh;
+  }
+}
+
+@supports (height: 100vi) {
+  .min-h-screen-alt {
+    min-height: 100vi;
+  }
+}
+
+/* Scroll indicator styling */
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.scroll-indicator-inner {
+  width: 6px;
+  height: 16px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-indicator-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scroll-indicator-dot {
+  width: 1.5px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.6);
+  animation: scrollPulse 1.5s ease-in-out infinite;
+}
+
+.scroll-indicator-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.scroll-indicator-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator-dot {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/*
+ * PROJECTS GALLERY — INDEPENDENT VERTICAL COLUMNS LAYOUT
+ */
+
+/* Responsive multi-column layout: mobile 1, tablet 2, desktop 3 */
+.project-columns {
+  column-count: 1;
+  column-gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .project-columns {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-columns {
+    column-count: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-columns {
+    column-gap: 16px;
+  }
+
+  .project-card-wrapper {
+    margin-bottom: 16px;
+  }
+}
+
+/* Prevent a card from being split across columns */
+.project-card {
+  break-inside: avoid;
+  display: block;
+  margin-bottom: 24px;
+}

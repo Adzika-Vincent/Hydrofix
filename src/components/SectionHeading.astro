@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  align?: 'center' | 'left';
+  size?: 'lg' | 'md' | 'lead';
+  onDark?: boolean;
+}
+
+const { title, description, align = 'left', size = 'md', onDark = false } = Astro.props;
+---
+
+<div class:list={['max-w-2xl', align === 'center' ? 'mx-auto text-center' : 'text-left']}>
+  <h2 class:list={[
+    `apple-text-${size}`,
+    onDark ? 'text-white' : 'text-[var(--hydrofix-primary)]',
+  ]}>
+    {title}
+  </h2>
+  {description && (
+    <p class:list={['mt-4 text-base leading-relaxed sm:text-lg', onDark ? 'text-white/75' : 'text-[var(--hydrofix-mid-grey)]']}>
+      {description}
+    </p>
+  )}
+</div>

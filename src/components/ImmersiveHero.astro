@@ -1,0 +1,246 @@
+---
+/**
+ * ImmersiveHero — full-viewport hero for the Stage 16 redesign.
+ *
+ * Composition:
+ *   - Full-bleed background image.
+ *   - A headline / description / CTA content block on one side.
+ *   - A separate floating, slightly-tilted image card on the opposite side.
+ *   - A restrained scroll indicator near the bottom.
+ *
+ * The card tilt is driven by a CSS variable so it can be reduced on small
+ * screens without JavaScript. Static transforms respect reduced-motion.
+ * The side image card is desktop-only (hidden below lg breakpoint).
+ */
+
+interface Cta {
+  text: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Full-bleed background (SVG illustration or photograph). */
+  background?: string;
+  /** Path of the background, exposed for alt-free decorative use. */
+  cardImage?: string;
+  /** Alt text for the card image (it carries meaning). */
+  cardAlt?: string;
+  /** Optional small label rendered on the card. */
+  cardLabel?: string;
+  primaryCta?: Cta;
+  secondaryCta?: Cta;
+  /** Card tilt in degrees. Reduced on mobile. */
+  tilt?: number;
+  /** Which side the card sits on at desktop. */
+  cardSide?: 'left' | 'right';
+  /** Text alignment (mobile + when centered). */
+  align?: 'left' | 'center';
+  /** Optional additional class for the title element. */
+  titleClass?: string;
+  /** Optional brand identifier shown above the title (e.g., company name). */
+  brand?: string;
+}
+
+const {
+  title,
+  description,
+  background = '/hero/hero-bg-home.svg',
+  cardImage,
+  cardAlt,
+  cardLabel,
+  primaryCta,
+  secondaryCta,
+  tilt = 5,
+  cardSide = 'right',
+  align = 'left',
+  titleClass = '',
+  brand,
+} = Astro.props;
+
+const hasCard = Boolean(cardImage);
+---
+
+<section class="immersive-hero hero-fullscreen relative isolate flex flex-col justify-center overflow-hidden">
+  <!-- Full-bleed background (decorative) -->
+  <img
+    src={background}
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+    decoding="async"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+
+  <!-- Legibility overlay: deepens the image and grounds the nav text -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 -z-10 bg-gradient-to-br from-[var(--hydrofix-deep-blue)]/90 via-[var(--hydrofix-deep-blue)]/80 to-[var(--hydrofix-primary)]/80"
+  ></div>
+
+  <!-- Content -->
+  <div
+    class:list={[
+      'relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-10 px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-20 lg:flex-row lg:gap-16 lg:px-8 lg:pt-24 lg:pb-28',
+      align === 'center' ? 'text-center' : 'lg:items-center',
+      cardSide === 'left' ? 'lg:flex-row-reverse' : 'lg:flex-row',
+    ]}
+  >
+    <!-- Text block -->
+    <div class:list={['w-full max-w-2xl', align === 'center' ? 'mx-auto text-center' : 'text-left lg:text-left']}>
+      {brand && (
+        <p class="home-hero-brand text-white uppercase tracking-widest text-sm sm:text-base">
+          {brand}
+        </p>
+      )}
+      <h1 class:list={['apple-text-display max-w-3xl text-white sm:apple-text-lead lg:apple-text-display', titleClass]}>
+        {title}
+      </h1>
+
+      {description && (
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-white sm:text-lg">
+          {description}
+        </p>
+      )}
+
+      <div class:list={[
+        'mt-6 gap-2 sm:gap-3',
+        primaryCta && secondaryCta
+          ? 'grid w-full max-w-[24rem] grid-cols-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap'
+          : 'flex flex-wrap items-center',
+      ]}>
+        {primaryCta && (
+          <a href={primaryCta.href} class="group inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#131B8A] px-2 py-3.5 text-[11px] font-semibold leading-tight text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#1924B3] hover:shadow-md active:scale-[0.98] sm:gap-2 sm:px-7 sm:text-sm">
+            {primaryCta.text}
+            <svg class="hidden h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        )}
+        {secondaryCta && (
+          <a
+            href={secondaryCta.href}
+            class="group inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-white/80 bg-white px-2 py-3.5 text-[11px] font-semibold leading-tight text-[#10263E] shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#eef3f8] hover:shadow-md active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-7 sm:text-sm"
+          >
+            {secondaryCta.text}
+            <svg class="hidden h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1 sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Floating tilted image card — desktop only (lg+) -->
+    {hasCard && (
+      <div class="hero-card hidden lg:block" style={{ '--hero-tilt': `${tilt}deg` }}>
+        <figure class="relative overflow-hidden rounded-2xl bg-white/10 shadow-[0_30px_80px_rgba(6,10,50,0.55)] ring-1 ring-white/15 backdrop-blur-sm aspect-square max-h-[520px]">
+          <img
+            src={cardImage}
+            alt={cardAlt ?? ''}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          {cardLabel && (
+            <figcaption class="absolute left-3 top-3 rounded-full bg-[var(--hydrofix-deep-blue)]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+              {cardLabel}
+            </figcaption>
+          )}
+        </figure>
+      </div>
+    )}
+  </div>
+</section>
+
+<style is:global>
+  /* Fill the screen when possible without clipping longer mobile content. */
+  .hero-fullscreen {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* Card tilt via CSS variable; card is straight at rest and tilts on hover. */
+  .hero-card {
+    transform: rotate(0deg);
+    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hero-card:hover {
+    transform: rotate(var(--hero-tilt, 3deg)) translateY(-4px);
+  }
+
+  .immersive-hero a:focus-visible {
+    outline-color: white;
+  }
+  @media (max-width: 640px) {
+    .hero-card {
+      transform: rotate(0deg);
+    }
+    .hero-card:hover {
+      transform: rotate(calc(var(--hero-tilt, 3deg) * 0.3)) translateY(-4px);
+    }
+  }
+
+  /* Scroll indicator pulse (disabled under reduced motion). */
+  .scroll-indicator-dot {
+    animation: hero-scroll-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes hero-scroll-dot {
+    0%, 100% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(14px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card {
+      transition: none;
+      transform: rotate(0deg);
+    }
+    .hero-card:hover {
+      transform: rotate(0deg) translateY(0);
+    }
+  }
+
+  /* Hero card responsive sizing:
+     - lg (1024px+): visible, square aspect, increased size
+     - Below lg: completely hidden (no stacking) */
+  @media (min-width: 1024px) {
+    .hero-card {
+      width: 30%;           /* base width relative to container */
+      min-width: 280px;     /* don't shrink below this */
+      max-width: 420px;     /* cap at this width */
+    }
+  }
+  @media (min-width: 1280px) {
+    .hero-card {
+      width: 32%;
+      min-width: 320px;
+      max-width: 480px;
+    }
+  }
+  @media (min-width: 1536px) {
+    .hero-card {
+      width: 35%;
+      min-width: 360px;
+      max-width: 520px;
+    }
+  }
+
+  /* Enforce 1:1 aspect ratio (square) with 1:2 maximum portrait allowance.
+     The figure uses aspect-square and max-h-[520px] to prevent excessive height. */
+  .hero-card figure {
+    aspect-ratio: 1 / 1;
+    max-height: 520px;
+  }
+
+  /* Brand identifier above the main title */
+  .home-hero-brand {
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 0.5rem;
+  }
+</style>

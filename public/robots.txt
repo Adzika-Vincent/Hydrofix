@@ -1,0 +1,8 @@
+# robots.txt for Hydrofix Company Limited
+# Allow all public content for search and discovery crawlers
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://hydrofix.com/sitemap-index.xml

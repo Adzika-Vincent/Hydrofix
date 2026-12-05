@@ -1,0 +1,150 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ActionLinks from '../components/ActionLinks.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ImmersiveHero from '../components/ImmersiveHero.astro';
+import ScrollReveal from '../components/ScrollReveal.astro';
+import { company } from '../data/company';
+
+---
+
+<SiteLayout
+  title="Contact Hydrofix Company Limited: Water Solutions in Ghana"
+  description="Contact Hydrofix Company Limited for water solutions in Ghana: geophysical surveys, borehole drilling, pump installation, borehole repairs, hydrofracture and water treatment services."
+  canonical="https://hydrofix.com/contact/"
+  ogDescription="Get in touch with Hydrofix by email or visit our locations in Accra and Ho."
+>
+
+    <main id="main-content">
+      <!-- ============ Immersive Hero ============ -->
+      <ImmersiveHero
+        title="Contact Hydrofix Company Limited"
+        description="Get in touch to discuss your water project, request a quotation or learn more about our water solutions in Ghana. We operate from Accra and Ho."
+        background="/images/borehole-field-inspection.jpeg"
+        cardImage="/images/borehole-drilling-operation-workers.jpeg"
+        cardAlt="Hydrofix team during field operations"
+        primaryCta={{ text: 'Request a Quotation', href: '/quotation/' }}
+        secondaryCta={{ text: 'Email Us', href: `mailto:${company.email}` }}
+        tilt={-5}
+        cardSide="right"
+      />
+
+      <!-- ============ Contact methods (White) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="contact-info-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Contact information"
+              description="Reach us by email or visit one of our locations."
+              size="md"
+            />
+
+            <div class="mt-14 grid gap-10 lg:grid-cols-2">
+              <div class="space-y-8">
+                <div>
+                  <h3 class="text-lg font-semibold text-[var(--hydrofix-primary)]">Email us</h3>
+                  <p class="mt-2 text-base leading-relaxed text-[var(--hydrofix-mid-grey)]">
+                    <a href={`mailto:${company.email}`} class="font-medium text-[var(--hydrofix-royal-blue)] break-all hover:underline">
+                      {company.email}
+                    </a>
+                  </p>
+                  <p class="mt-2 text-sm text-[var(--hydrofix-mid-grey)]">We aim to respond within 1–2 business days.</p>
+                </div>
+                {company.social.handle && (
+                <div>
+                  <h3 class="text-lg font-semibold text-[var(--hydrofix-primary)]">Social media</h3>
+                  <p class="mt-2 text-base leading-relaxed text-[var(--hydrofix-mid-grey)]">
+                    <span class="font-medium text-[var(--hydrofix-royal-blue)]">{company.social.handle}</span>
+                  </p>
+                </div>
+                )}
+              </div>
+
+              <div class="rounded-2xl bg-white p-8 shadow-sm">
+                <h3 class="text-lg font-semibold text-[var(--hydrofix-primary)]">Quick actions</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[var(--hydrofix-mid-grey)]">Choose the best way to start your enquiry.</p>
+                <div class="mt-6 flex flex-col gap-4">
+                  <a href="/quotation/" class="group inline-flex items-center justify-center gap-2 rounded-full bg-[#131B8A] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#1924B3] hover:shadow-md active:scale-[0.98]">
+                    Request a Quotation
+                    <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </a>
+                  <a
+                    href="/services/"
+                    class="group inline-flex items-center justify-center gap-2 rounded-full border border-[#10263E] bg-transparent px-7 py-3.5 text-sm font-semibold text-[#10263E] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#10263E] hover:text-white hover:shadow-md active:scale-[0.98]"
+                  >
+                    Explore Our Services
+                    <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </a>
+                  <a
+                    href="/projects/"
+                    class="group inline-flex items-center justify-center gap-2 rounded-full border border-[#10263E] bg-transparent px-7 py-3.5 text-sm font-semibold text-[#10263E] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#10263E] hover:text-white hover:shadow-md active:scale-[0.98]"
+                  >
+                    View Projects
+                    <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Locations (Light) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="locations-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Company locations"
+              description="Visit Hydrofix in Accra or Ho."
+              size="md"
+            />
+            <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {company.locations.map((location) => (
+                <div class="flex items-start gap-4">
+                  <span class="mt-0.5 flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#131B8A] text-white shrink-0">
+                    <img src="/icons/map-pin-white.svg" alt="" width="20" height="20" class="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 class="text-lg font-semibold text-[var(--hydrofix-primary-dark)]">{location.name}</h3>
+                    <p class="mt-0.5 text-sm text-[var(--hydrofix-mid-grey)]">{location.region}</p>
+                    {location.address && <p class="mt-2 break-words text-sm text-[var(--hydrofix-mid-grey)]">{location.address}</p>}
+                    {location.officeHours && <p class="mt-1 text-sm text-[var(--hydrofix-mid-grey)]">{location.officeHours}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ CTA (Light Section) ============ -->
+      <ScrollReveal>
+        <section class="content-section content-section--cta" aria-labelledby="cta-heading">
+          <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 id="cta-heading" class="apple-text-lg text-[var(--hydrofix-primary)]">
+              Ready to discuss your water project?
+            </h2>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--hydrofix-charcoal)]">
+              Send your requirements via email or request a quotation. The team will
+              follow up with the next steps.
+            </p>
+            <ActionLinks
+              secondaryLabel="Email Us"
+              secondaryHref={`mailto:${company.email}`}
+              secondaryIcon="mail"
+            />
+          </div>
+        </section>
+      </ScrollReveal>
+    </main>
+
+</SiteLayout>

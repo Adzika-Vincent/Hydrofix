@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1f70"/>
+      <stop offset="100%" stop-color="#0a0f55"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(9,4,221,0.55)"/>
+      <stop offset="100%" stop-color="rgba(19,24,140,0.85)"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#cardBg)"/>
+  <!-- Framed illustration: cross-section of a borehole water system -->
+  <g transform="translate(60,80)">
+    <rect x="0" y="0" width="480" height="560" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(208,197,173,0.22)" stroke-width="2"/>
+    <!-- ground line -->
+    <line x1="30" y1="180" x2="450" y2="180" stroke="rgba(208,197,173,0.35)" stroke-width="2"/>
+    <!-- sky -->
+    <g fill="rgba(255,255,255,0.05)"><circle cx="380" cy="90" r="34"/></g>
+    <!-- pump house -->
+    <rect x="340" y="110" width="90" height="70" rx="4" fill="rgba(208,197,173,0.14)" stroke="rgba(208,197,173,0.3)" stroke-width="1.5"/>
+    <!-- pipe to surface -->
+    <line x1="220" y1="180" x2="220" y2="60" stroke="rgba(208,197,173,0.5)" stroke-width="5"/>
+    <circle cx="220" cy="50" r="10" fill="rgba(9,4,221,0.7)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+    <!-- strata -->
+    <g stroke="rgba(208,197,173,0.22)" stroke-width="1.4" fill="none">
+      <path d="M30 280 C 160 260, 320 300, 450 280"/>
+      <path d="M30 380 C 160 360, 320 400, 450 380"/>
+      <path d="M30 480 C 160 460, 320 500, 450 480"/>
+    </g>
+    <!-- borehole shaft -->
+    <rect x="185" y="180" width="70" height="320" fill="rgba(106,116,122,0.16)"/>
+    <rect x="185" y="180" width="70" height="320" fill="none" stroke="rgba(208,197,173,0.3)" stroke-width="2"/>
+    <!-- water fill -->
+    <rect x="190" y="330" width="60" height="165" fill="url(#water)"/>
+    <!-- pump -->
+    <rect x="208" y="360" width="34" height="80" rx="6" fill="rgba(9,4,221,0.8)" stroke="rgba(208,197,173,0.5)" stroke-width="1.5"/>
+    <!-- drop icon -->
+    <path d="M225 320 c 10 15 10 24 0 24 s -10 -9 0 -24 Z" fill="rgba(255,255,255,0.8)"/>
+  </g>
+  <!-- caption strip -->
+  <g>
+    <rect x="60" y="660" width="480" height="40" rx="20" fill="rgba(9,4,221,0.5)" stroke="rgba(208,197,173,0.25)" stroke-width="1.5"/>
+    <text x="300" y="685" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#ffffff" letter-spacing="2">WATER SUPPLY SYSTEM</text>
+  </g>
+</svg>

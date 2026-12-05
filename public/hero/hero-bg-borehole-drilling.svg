@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0c52"/>
+      <stop offset="55%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e5c"/>
+    </linearGradient>
+    <linearGradient id="rig" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.02)"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Borehole drilling: rig tower + borehole shaft -->
+  <g stroke="rgba(255,255,255,0.07)" stroke-width="1.4" fill="none">
+    <!-- derrick tower (A-frame) -->
+    <path d="M1500 200 L1560 560 M1660 200 L1600 560 M1500 200 L1660 200"/>
+    <line x1="1520" y1="320" x2="1640" y2="320"/>
+    <line x1="1535" y1="420" x2="1625" y2="420"/>
+    <!-- cross bracing -->
+    <line x1="1520" y1="320" x2="1625" y2="420"/>
+    <line x1="1640" y1="320" x2="1535" y2="420"/>
+    <!-- drill string going down -->
+    <line x1="1580" y1="200" x2="1580" y2="560" stroke="rgba(208,197,173,0.25)" stroke-width="2"/>
+  </g>
+  <!-- Borehole shaft underground -->
+  <g>
+    <rect x="1540" y="560" width="80" height="360" fill="rgba(106,116,122,0.14)"/>
+    <rect x="1540" y="560" width="80" height="360" fill="none" stroke="rgba(208,197,173,0.25)" stroke-width="1.5"/>
+    <!-- casing segments -->
+    <line x1="1540" y1="640" x2="1620" y2="640" stroke="rgba(208,197,173,0.18)"/>
+    <line x1="1540" y1="720" x2="1620" y2="720" stroke="rgba(208,197,173,0.18)"/>
+    <line x1="1540" y1="800" x2="1620" y2="800" stroke="rgba(208,197,173,0.18)"/>
+    <!-- screen (open section) -->
+    <rect x="1548" y="650" width="64" height="120" fill="rgba(9,4,221,0.20)"/>
+    <text x="1580" y="716" text-anchor="middle" font-family="sans-serif" font-size="16" fill="rgba(208,197,173,0.55)" letter-spacing="2">SCREEN</text>
+  </g>
+  <!-- ground strata bands -->
+  <g stroke="rgba(208,197,173,0.06)" stroke-width="1" fill="none">
+    <path d="M0 560 C 480 540, 960 580, 1540 560"/>
+    <path d="M0 700 C 480 680, 960 720, 1540 700"/>
+    <path d="M0 840 C 480 820, 960 860, 1540 840"/>
+  </g>
+  <!-- mud circulation arrows -->
+  <g fill="rgba(255,255,255,0.06)">
+    <path d="M1450 600 l -30 0 12 12 -12 12 30 0 -12 -12 Z"/>
+    <path d="M1710 660 l 30 0 -12 12 12 12 -30 0 12 -12 Z"/>
+  </g>
+</svg>

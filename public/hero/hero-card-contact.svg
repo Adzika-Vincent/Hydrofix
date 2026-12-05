@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1f70"/>
+      <stop offset="100%" stop-color="#0a0f55"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#cardBg)"/>
+  <!-- Contact: Ghana map with Accra/Ho pins -->
+  <g transform="translate(60,80)">
+    <rect x="0" y="0" width="480" height="560" rx="16" fill="rgba(255,255,255,0.04)" stroke="rgba(208,197,173,0.22)" stroke-width="2"/>
+    <!-- stylised Ghana outline -->
+    <path d="M120 100 L260 90 L310 160 L330 300 L280 440 L180 470 L140 300 L160 180 Z"
+          fill="rgba(166,163,154,0.12)" stroke="rgba(208,197,173,0.3)" stroke-width="2"/>
+    <!-- Accra pins -->
+    <g transform="translate(180,380)">
+      <path d="M0 -22 C 12 -22 18 -12 18 -2 C 18 12 0 26 0 26 C 0 26 -18 12 -18 -2 C -18 -12 -12 -22 0 -22 Z"
+            fill="rgba(9,4,221,0.6)" stroke="rgba(208,197,173,0.5)" stroke-width="1.5"/>
+      <circle cx="0" cy="-5" r="5" fill="#ffffff"/>
+      <text x="0" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" fill="rgba(208,197,173,0.7)" letter-spacing="1">ACCRA</text>
+    </g>
+    <!-- Ho pin (Volta Region) -->
+    <g transform="translate(280,260)">
+      <path d="M0 -22 C 12 -22 18 -12 18 -2 C 18 12 0 26 0 26 C 0 26 -18 12 -18 -2 C -18 -12 -12 -22 0 -22 Z"
+            fill="rgba(9,4,221,0.6)" stroke="rgba(208,197,173,0.5)" stroke-width="1.5"/>
+      <circle cx="0" cy="-5" r="5" fill="#ffffff"/>
+      <text x="0" y="45" text-anchor="middle" font-family="sans-serif" font-size="14" fill="rgba(208,197,173,0.7)" letter-spacing="1">HO</text>
+    </g>
+    <!-- connecting line -->
+    <path d="M180 380 C 230 330, 260 280, 280 260" stroke="rgba(208,197,173,0.25)" stroke-width="1.5" stroke-dasharray="5 6" fill="none"/>
+    <!-- email icon -->
+    <g transform="translate(30,80)">
+      <rect x="0" y="0" width="80" height="50" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(208,197,173,0.25)" stroke-width="1.5"/>
+      <path d="M0 8 L40 34 L80 8" stroke="rgba(208,197,173,0.4)" stroke-width="1.8" fill="none"/>
+    </g>
+    <text x="120" y="115" font-family="sans-serif" font-size="13" fill="rgba(208,197,173,0.6)">Hydrofixcompanylimited@gmail.com</text>
+    <!-- social handle -->
+    <text x="240" y="530" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.55)" letter-spacing="1">@hydrofix_ltd</text>
+  </g>
+  <g>
+    <rect x="60" y="660" width="480" height="40" rx="20" fill="rgba(9,4,221,0.5)" stroke="rgba(208,197,173,0.25)" stroke-width="1.5"/>
+    <text x="300" y="685" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#ffffff" letter-spacing="2">CONTACT HYDROFIX</text>
+  </g>
+</svg>

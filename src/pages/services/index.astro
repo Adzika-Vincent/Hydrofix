@@ -1,0 +1,148 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ActionLinks from '../../components/ActionLinks.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ImmersiveHero from '../../components/ImmersiveHero.astro';
+import ScrollReveal from '../../components/ScrollReveal.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { getAllServiceDetails } from '../../data/services';
+
+/**
+ * Services overview — Hydrofix Company Limited.
+ * Presents the six official services and links to the individual service pages.
+ */
+
+const services = getAllServiceDetails();
+
+const approach = [
+  {
+    title: 'Site assessment first',
+    description: 'Every project begins with a geophysical survey to determine the best location and drilling strategy.',
+  },
+  {
+    title: 'Equipment matched to geology',
+    description: 'Rigs and methods are selected based on ground conditions, not a one-size-fits-all approach.',
+  },
+  {
+    title: 'End-to-end responsibility',
+    description: 'From survey through drilling, pump installation, treatment and ongoing maintenance — one team.',
+  },
+  {
+    title: 'Quality assurance',
+    description: 'Installations are tested and commissioned before handover, with maintenance schedules provided.',
+  },
+];
+---
+
+<SiteLayout
+  title="Water Solutions & Borehole Services — Hydrofix Company Limited"
+  description="Hydrofix Company Limited — complete water solutions and borehole services in Ghana: geophysical survey, borehole drilling, pump installation, borehole repair, hydrofracture and water treatment."
+  canonical="https://hydrofix.com/services/"
+  ogDescription="Complete water solutions in Ghana: geophysical surveys, borehole drilling, pump installation, borehole repairs, hydrofracture and water treatment services."
+>
+
+    <main id="main-content">
+      <!-- ============ Immersive Hero ============ -->
+      <ImmersiveHero
+        title="Water Solutions and Borehole Services"
+        description="Hydrofix Company Limited provides a complete range of water solutions in Ghana — geophysical surveys, borehole drilling, pump installation, borehole repairs, hydrofracture and water treatment."
+        background="/images/borehole-drilling-site-wide-view.jpeg"
+        cardImage="/images/drilling-rig-water-flow-closeup.jpeg"
+        cardAlt="Close-up of drilling rig water flow during Hydrofix borehole drilling operation"
+        primaryCta={{ text: 'Request a Quotation', href: '/quotation/' }}
+        secondaryCta={{ text: 'Explore Individual Services', href: '/services/' }}
+        tilt={4}
+        cardSide="right"
+      />
+
+      <!-- ============ Services grid (White) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="services-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Complete water solutions"
+              description="Six core services covering the full water-supply lifecycle."
+            />
+
+            <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service, index) => (
+                <ServiceCard
+                  title={service.title}
+                  description={service.shortDescription}
+                  href={`/services/${service.slug}/`}
+                  iconSvg={service.iconSvg}
+                  staggerIndex={index + 1}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Our approach (Sand Beige) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="approach-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title="Our approach to water solutions"
+              description="Engineering-led, equipment-matched and end-to-end — every project follows a structured process."
+            />
+            <div class="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {approach.map((item) => (
+                <div>
+                  <h3 class="text-lg font-semibold text-[var(--hydrofix-primary)]">{item.title}</h3>
+                  <p class="mt-2 text-base leading-relaxed text-[var(--hydrofix-mid-grey)]">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ Coverage note (Stone Grey) ============ -->
+      <ScrollReveal>
+        <section class="content-section" aria-labelledby="coverage-heading">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+              <div class="max-w-xl">
+                <h2 id="coverage-heading" class="apple-text-md text-[var(--hydrofix-primary)]">
+                  Service availability by location
+                </h2>
+                <p class="mt-3 text-base leading-relaxed text-[var(--hydrofix-primary)]/80">
+                  Service suitability depends on your location and project needs. Contact
+                  us to discuss the right solution for your area.
+                </p>
+              </div>
+              <a
+                href="/contact/"
+                class="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--hydrofix-deep-blue)] px-7 py-3.5 text-sm font-semibold text-[var(--hydrofix-deep-blue)] transition-colors duration-200 hover:bg-[var(--hydrofix-deep-blue)] hover:text-white"
+              >
+                Check availability for your area
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      <!-- ============ CTA (Light Section) ============ -->
+      <ScrollReveal>
+        <section class="content-section content-section--cta" aria-labelledby="cta-heading">
+          <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 id="cta-heading" class="apple-text-lg text-[var(--hydrofix-primary)]">
+              Ready to start your water project?
+            </h2>
+            <p class="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--hydrofix-charcoal)]">
+              Request a quotation for any of our services, or contact us to discuss your
+              requirements.
+            </p>
+            <ActionLinks />
+          </div>
+        </section>
+      </ScrollReveal>
+    </main>
+
+</SiteLayout>

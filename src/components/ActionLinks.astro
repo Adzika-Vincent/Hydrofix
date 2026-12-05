@@ -1,0 +1,59 @@
+---
+interface Props {
+  primaryLabel?: string;
+  primaryHref?: string;
+  primaryIcon?: 'arrow' | 'mail';
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  secondaryIcon?: 'arrow' | 'mail';
+}
+
+const {
+  primaryLabel = 'Request a Quotation',
+  primaryHref = '/quotation/',
+  primaryIcon = 'arrow',
+  secondaryLabel = 'Contact Us',
+  secondaryHref = '/contact/',
+  secondaryIcon = 'arrow',
+} = Astro.props;
+
+const buttonClass =
+  'group inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md';
+---
+
+<div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+  <a
+    href={primaryHref}
+    class:list={[buttonClass, 'bg-[#131B8A] hover:bg-[#1924B3]']}
+  >
+    {primaryLabel}
+    {primaryIcon === 'mail' ? (
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+    ) : (
+      <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    )}
+  </a>
+  <a
+    href={secondaryHref}
+    class:list={[buttonClass, 'bg-[#10263E] hover:bg-[#183759]']}
+  >
+    {secondaryLabel}
+    {secondaryIcon === 'mail' ? (
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </svg>
+    ) : (
+      <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    )}
+  </a>
+</div>

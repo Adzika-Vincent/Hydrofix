@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0c52"/>
+      <stop offset="55%" stop-color="#13188c"/>
+      <stop offset="100%" stop-color="#0a0e5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <!-- Contact: location markers across a stylised Ghana map -->
+  <!-- stylised Ghana boundary (approximate, decorative) -->
+  <g>
+    <path d="M640 240 L980 220 L1180 320 L1240 560 L1120 780 L820 840 L560 760 L500 480 L560 300 Z"
+          fill="rgba(166,163,154,0.10)" stroke="rgba(208,197,173,0.22)" stroke-width="1.6"/>
+  </g>
+  <!-- location pins: Kwabenya (Accra, west) / Hill Street (Accra) / Ho (Volta, east) -->
+  <g>
+    <!-- Accra cluster -->
+    <g transform="translate(560,620)">
+      <path d="M0 -26 C 14 -26 22 -14 22 -4 C 22 12 0 30 0 30 C 0 30 -22 12 -22 -4 C -22 -14 -14 -26 0 -26 Z"
+            fill="rgba(9,4,221,0.55)" stroke="rgba(208,197,173,0.5)" stroke-width="1.4"/>
+      <circle cx="0" cy="-6" r="6" fill="rgba(255,255,255,0.85)"/>
+      <text x="0" y="48" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.65)" letter-spacing="1">ACCRA</text>
+    </g>
+    <!-- Ho (east) -->
+    <g transform="translate(1080,470)">
+      <path d="M0 -26 C 14 -26 22 -14 22 -4 C 22 12 0 30 0 30 C 0 30 -22 12 -22 -4 C -22 -14 -14 -26 0 -26 Z"
+            fill="rgba(9,4,221,0.55)" stroke="rgba(208,197,173,0.5)" stroke-width="1.4"/>
+      <circle cx="0" cy="-6" r="6" fill="rgba(255,255,255,0.85)"/>
+      <text x="0" y="48" text-anchor="middle" font-family="sans-serif" font-size="15" fill="rgba(208,197,173,0.65)" letter-spacing="1">HO</text>
+    </g>
+  </g>
+  <!-- connection lines between locations -->
+  <g stroke="rgba(208,197,173,0.18)" stroke-width="1.4" fill="none">
+    <path d="M582 620 C 760 560, 900 520, 1058 470" stroke-dasharray="6 8"/>
+  </g>
+  <!-- email / contact glyph, restrained -->
+  <g stroke="rgba(208,197,173,0.25)" stroke-width="1.5" fill="none">
+    <rect x="300" y="180" width="120" height="80" rx="8"/>
+    <path d="M300 195 L360 235 L420 195"/>
+  </g>
+</svg>
